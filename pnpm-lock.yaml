@@ -207,6 +207,9 @@ importers:
       '@eslint/markdown':
         specifier: 9.0.0
         version: 9.0.0(supports-color@7.2.0)
+      '@octokit/openapi-webhooks':
+        specifier: 12.2.0
+        version: 12.2.0
       '@vitest/coverage-v8':
         specifier: 5.1.2
         version: 5.1.2(vitest@5.1.2)
@@ -607,6 +610,10 @@ packages:
 
   '@octokit/openapi-webhooks-types@12.2.0':
     resolution: {integrity: sha512-akLRXeXspSB3jZDcfxEafNbpDbTQA/86Mshg7Wq6Hn5pKSKt6epct6nSZqxlnY4hdvPkZR7G1fDXqqUn7qoAQA==}
+
+  '@octokit/openapi-webhooks@12.2.0':
+    resolution: {integrity: sha512-0VTe8ohD82QlEGOHNn/IaVz2L9CcLZQPfVNPf6VbxBIof5360yhbRgy6qmQiS2qaQ7121rztfDYfgOcxVxNaPQ==}
+    engines: {node: ^18.20.0 || >= 20.10.0}
 
   '@octokit/plugin-enterprise-compatibility@6.0.3':
     resolution: {integrity: sha512-CmLJklw7eOAFhKpK0L2lCdHzCJXXnsq+zPLvQ6ys2qEB2pxdkPo6meqj73FxbNScaYz0OOPIpSZfJqx/vovLEQ==}
@@ -3060,6 +3067,8 @@ snapshots:
   '@octokit/openapi-types@29.0.1': {}
 
   '@octokit/openapi-webhooks-types@12.2.0': {}
+
+  '@octokit/openapi-webhooks@12.2.0': {}
 
   '@octokit/plugin-enterprise-compatibility@6.0.3':
     dependencies:
