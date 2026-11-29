@@ -371,7 +371,8 @@
         "test",
         "code",
         "maintenance",
-        "tool"
+        "tool",
+        "infra"
       ]
     },
     {
