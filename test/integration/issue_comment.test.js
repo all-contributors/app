@@ -281,9 +281,9 @@ describe('issue_comment event', () => {
     // expect(mock.activeMocks()).toStrictEqual([]);
 
     // Normalize output before comparing
-    delete output[0].stack;
-    delete output[0].request.headers['user-agent'];
-    delete output[0].request.headers['x-github-delivery'];
+    delete output[0].err.stack;
+    delete output[0].err.request.headers['user-agent'];
+    delete output[0].err.request.headers['x-github-delivery'];
 
     expect(output).toMatchSnapshot('logs');
   });
