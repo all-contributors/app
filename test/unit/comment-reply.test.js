@@ -14,7 +14,7 @@ describe('CommentReply', () => {
       },
       issue: () => ({}),
       octokit: {
-        issues: { createComment() {} },
+        rest: { issues: { createComment() {} } },
       },
       log: {
         debug() {},
