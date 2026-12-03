@@ -1,0 +1,70 @@
+name: Promote main to master
+
+on:
+  workflow_dispatch:
+  release:
+    types: [published]
+
+permissions: {}
+
+# Serialize promotions so concurrent runs cannot race.
+concurrency:
+  group: promote-main-to-master
+  cancel-in-progress: false
+
+jobs:
+  promote:
+    name: Fast-forward master from main
+    runs-on: ubuntu-latest
+
+    # Require approval before any steps, including token generation.
+    environment: Production
+
+    steps:
+      - name: Create Token
+        id: create_token
+        uses: actions/create-github-app-token@v3.4.0
+        with:
+          client-id: ${{ vars.RELEASEBOT_APP_CLIENT_ID }}
+          private-key: ${{ secrets.RELEASEBOT_APP_PRIVATE_KEY }}
+          permission-contents: write
+
+      - name: Checkout main
+        uses: actions/checkout@v6
+        with:
+          ref: main
+          token: ${{ steps.create_token.outputs.token }}
+          fetch-depth: 0
+
+      - name: Fast-forward master to main
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          echo "Fetching latest main and master..."
+
+          git fetch origin \
+            +refs/heads/main:refs/remotes/origin/main \
+            +refs/heads/master:refs/remotes/origin/master
+
+          echo "Checking out master..."
+
+          git switch --force-create master refs/remotes/origin/master
+
+          # If main is already an ancestor of master, there is
+          # nothing to do.
+          if git merge-base --is-ancestor \
+            refs/remotes/origin/main refs/heads/master; then
+            echo "master already contains the latest main."
+            exit 0
+          fi
+
+          echo "Attempting fast-forward merge..."
+
+          git merge --ff-only refs/remotes/origin/main
+
+          echo "Pushing updated master..."
+
+          git push origin HEAD:refs/heads/master
+
+          echo "Successfully promoted main to master."
