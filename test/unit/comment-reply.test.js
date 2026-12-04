@@ -1,20 +1,20 @@
-import { describe, expect, test } from "vitest";
+import { describe, expect, test } from 'vitest';
 
-import CommentReply from "../../lib/modules/comment-reply.js";
+import CommentReply from '../../lib/modules/comment-reply.js';
 
-describe("CommentReply", () => {
+describe('CommentReply', () => {
   test("Won't send comment twice", async () => {
     const contextMock = {
       payload: {
         comment: {
           user: {
-            login: "octocat",
+            login: 'octocat',
           },
         },
       },
       issue: () => ({}),
       octokit: {
-        issues: { createComment() {} },
+        rest: { issues: { createComment() {} } },
       },
       log: {
         debug() {},
@@ -25,6 +25,6 @@ describe("CommentReply", () => {
 
     await expect(async () => {
       await commentReply.send();
-    }).rejects.toThrow("Message already sent");
+    }).rejects.toThrow('Message already sent');
   });
 });
