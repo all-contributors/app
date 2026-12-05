@@ -295,16 +295,39 @@ describe('issue_comment event', () => {
       )
       .reply(200, gitGetRefdata)
 
-      .get('/repos/all-contributors/all-contributors-bot/contents/.all-contributorsrc')
-      .query({ ref: 'all-contributors/add-jakebolam' })
+      // no open PR for the existing branch, so it is stale
+      .get('/repos/all-contributors/all-contributors-bot/pulls')
+      .query({
+        state: 'open',
+        head: 'all-contributors:all-contributors/add-jakebolam',
+      })
+      .reply(200, [])
+
+      // stale branch is deleted
+      .delete(
+        `/repos/all-contributors/all-contributors-bot/git/refs/heads%2Fall-contributors%2Fadd-jakebolam`,
+      )
+      .reply(204)
+
+      // then everything is read from the default branch
+      .get('/repos/all-contributors/all-contributors-bot/contents/.all-contributorsrc?ref=master')
       .reply(200, reposGetContentsAllContributorsRCdata)
 
       .get('/users/jakebolam')
       .reply(200, usersGetByUsernameJakeBolamdata)
 
-      .get('/repos/all-contributors/all-contributors-bot/contents/README.md')
-      .query({ ref: 'all-contributors/add-jakebolam' })
+      .get('/repos/all-contributors/all-contributors-bot/contents/README.md?ref=master')
       .reply(200, reposGetContentsREADMEMDdata)
+
+      // and the branch is recreated from the default branch
+      .get(`/repos/all-contributors/all-contributors-bot/git/ref/heads%2Fmaster`)
+      .reply(200, gitGetRefdata)
+
+      .post(`/repos/all-contributors/all-contributors-bot/git/refs`)
+      .reply(201, async (request) => {
+        expect(await request.json()).toMatchSnapshot('request body');
+        return gitCreateRefdata;
+      })
 
       .put(`/repos/all-contributors/all-contributors-bot/contents/.all-contributorsrc`)
       .reply(200, async (request) => {
@@ -362,6 +385,8 @@ describe('issue_comment event', () => {
         state: 'open',
         head: 'all-contributors:all-contributors/add-jakebolam',
       })
+      // called twice: once in setupRepository, once to get the existing PR's URL
+      .times(2)
       .reply(200, [
         {
           html_url: 'https://github.com/all-contributors/all-contributors-bot/pull/1',
