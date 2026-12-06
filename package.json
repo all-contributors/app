@@ -16,50 +16,39 @@
   "author": "Jake Bolam <jake.bolam@gmail.com> (https://jakebolam.com)",
   "type": "module",
   "scripts": {
-    "format": "oxfmt",
+    "format": "prettier . --write",
+    "format:check": "prettier . --check",
     "lint": "eslint .",
-    "prepare": "simple-git-hooks",
     "start": "probot run ./app.js",
-    "test": "vitest",
-    "test:coverage": "vitest --coverage"
-  },
-  "allowScripts": {
-    "simple-git-hooks": false
-  },
-  "simple-git-hooks": {
-    "pre-commit": "pnpm lint-staged"
-  },
-  "lint-staged": {
-    "*": "oxfmt --no-error-on-unmatched-pattern"
+    "test": "vitest run --coverage"
   },
   "dependencies": {
-    "@all-contributors/cli": "^7.0.3",
     "@vitest/eslint-plugin": "^1.6.28",
+    "all-contributors-cli": "^7.0.0",
     "commit-conv": "^1.0.3",
     "compromise": "^14.19.0",
-    "probot": "^14.0.0"
+    "probot": "^12.2.8"
   },
   "devDependencies": {
-    "@eslint/js": "10.0.1",
-    "@eslint/markdown": "9.0.0",
-    "@vitest/coverage-v8": "5.1.2",
-    "eslint": "10.16.0",
-    "eslint-plugin-import-x": "4.18.1",
-    "eslint-plugin-jsonc": "3.4.2",
-    "eslint-plugin-package-json": "1.14.0",
-    "eslint-plugin-perfectionist": "5.14.0",
-    "eslint-plugin-yml": "3.10.1",
-    "globals": "17.14.0",
-    "jiti": "2.7.0",
-    "knip": "6.49.0",
-    "lint-staged": "17.6.3",
-    "nock": "15.0.7",
-    "oxfmt": "0.80.0",
-    "pino": "10.4.0",
-    "simple-git-hooks": "2.14.0",
-    "vitest": "5.1.2"
+    "@eslint/js": "^10.0.1",
+    "@eslint/markdown": "^8.0.3",
+    "@vitest/coverage-v8": "^5.1.0",
+    "eslint": "^10.14.0",
+    "eslint-plugin-import-x": "^4.18.0",
+    "eslint-plugin-jsonc": "^3.4.2",
+    "eslint-plugin-package-json": "^1.14.0",
+    "eslint-plugin-perfectionist": "^5.13.0",
+    "eslint-plugin-yml": "^3.10.0",
+    "globals": "^17.14.0",
+    "got": ">=14.6.6",
+    "jiti": "^2.7.0",
+    "nock": "^15.0.5",
+    "pino": "6.14.0",
+    "prettier": "^3.8.1",
+    "smee-client": "^5.0.0",
+    "vercel": "^65.11.0",
+    "vitest": "^5.0.0"
   },
-  "packageManager": "pnpm@12.25.1",
   "engines": {
     "node": "24.x"
   }
