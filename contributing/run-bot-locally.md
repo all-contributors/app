@@ -6,7 +6,7 @@ To get your app running against GitHub
 
 ## 1. Create a GitHub App for testing
 
-### 1.1 Go to your github [developer settings](https://github.com/settings/developers)
+### 1.1 Go to your github [developer settings](https://github.com/settings/apps)
 
 ### 1.2 Create a [new github app](https://github.com/settings/apps/new)
 
@@ -19,8 +19,8 @@ Required fields are:
 Important fields are:
 
 - `webhook secret`, set this to `development`
-- `Permissions` which should be set [as defined in the app.yml](https://github.com/all-contributors/all-contributors-bot/blob/main/app.yml#L54), e.g. set read & write for `Repository contents`, `Issues` and `Pull Requests`, and read for `Repository Metadata`
-- `Subscribe to Events` which should be set [as defined in the app.yml](https://github.com/all-contributors/all-contributors-bot/blob/main/app.yml#L15), e.g. check the checkbox for `Issue comment`
+- `Permissions` which should be set [as defined in the app.yml](https://github.com/all-contributors/app/blob/main/app.yml#L54), e.g. set read & write for `Repository contents`, `Issues` and `Pull Requests`, and read for `Repository Metadata`
+- `Subscribe to Events` which should be set [as defined in the app.yml](https://github.com/all-contributors/app/blob/main/app.yml#L15), e.g. check the checkbox for `Issue comment`
 - Ensure `Where can this GitHub App be installed?` is set to `only this account`
   ![where can this app be installed](where-can-this-app-be-installed.png)
 
@@ -60,13 +60,13 @@ To verify if the bot should have seen this goto [your app settings](https://gith
 
 ## 5. Send your first hook
 
-1. Install the node modules for the bot `yarn install`
-2. Run the bot `yarn start`
+1. Install the node modules for the bot `pnpm install`
+2. Run the bot `pnpm start`
 3. Curl the bot (or use Postman, using the headers you got from the previous step and the content from `test-webhook-payload.json`)
    If you're using `curl`, this will look something like this:
 
 ```sh
-curl -vX POST http://localhost:3000/ -d @test-webhook-payload.json \
+curl -vX POST http://localhost:3000/api/github/webhooks -d @test-webhook-payload.json \
 --header "Content-Type: application/json" \
 --header "User-Agent: GitHub-Hookshot/4d63832" \
 --header "X-GitHub-Delivery: 413857f0-8b61-11eb-92be-566b7aa5f6ee" \
