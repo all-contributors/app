@@ -118,6 +118,7 @@ Thanks goes to these wonderful people ([emoji key](https://github.com/all-contri
     <tr>
       <td align="center" valign="top" width="14.28%"><a href="http://svenjacobs.com"><img src="https://avatars.githubusercontent.com/u/255313?v=4&size=100" width="100px" height="100px" alt="Sven Jacobs"/><br /><sub><b>Sven Jacobs</b></sub></a><br /><a href="#ideas-svenjacobs" title="Ideas, Planning, & Feedback">🤔</a></td>
       <td align="center" valign="top" width="14.28%"><a href="https://www.marcosiglesias.com/en/"><img src="https://avatars.githubusercontent.com/u/190833?v=4&size=100" width="100px" height="100px" alt="Marcos Iglesias"/><br /><sub><b>Marcos Iglesias</b></sub></a><br /><a href="#ideas-golodhros" title="Ideas, Planning, & Feedback">🤔</a></td>
+      <td align="center" valign="top" width="14.28%"><a href="https://www.ghuntley.com/"><img src="https://avatars.githubusercontent.com/u/127353?v=4&size=100" width="100px" height="100px" alt="Geoffrey Huntley"/><br /><sub><b>Geoffrey Huntley</b></sub></a><br /><a href="#ideas-ghuntley" title="Ideas, Planning, & Feedback">🤔</a></td>
     </tr>
   </tbody>
   <tfoot>
