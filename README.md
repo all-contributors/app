@@ -115,6 +115,9 @@ Thanks goes to these wonderful people ([emoji key](https://github.com/all-contri
       <td align="center" valign="top" width="14.28%"><a href="https://felixs.dev"><img src="https://avatars.githubusercontent.com/u/99918022?v=4&size=100" width="100px" height="100px" alt="Felix Schneider"/><br /><sub><b>Felix Schneider</b></sub></a><br /><a href="#infra-trueberryless" title="Infrastructure (Hosting, Build-Tools, etc)">🚇</a></td>
       <td align="center" valign="top" width="14.28%"><a href="https://github.com/jdalrymple"><img src="https://avatars.githubusercontent.com/u/3743662?v=4&size=100" width="100px" height="100px" alt="Justin Dalrymple"/><br /><sub><b>Justin Dalrymple</b></sub></a><br /><a href="#maintenance-jdalrymple" title="Maintenance">🚧</a></td>
     </tr>
+    <tr>
+      <td align="center" valign="top" width="14.28%"><a href="http://svenjacobs.com"><img src="https://avatars.githubusercontent.com/u/255313?v=4&size=100" width="100px" height="100px" alt="Sven Jacobs"/><br /><sub><b>Sven Jacobs</b></sub></a><br /><a href="#ideas-svenjacobs" title="Ideas, Planning, & Feedback">🤔</a></td>
+    </tr>
   </tbody>
   <tfoot>
     <tr>
