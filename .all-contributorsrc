@@ -413,6 +413,15 @@
       "contributions": [
         "maintenance"
       ]
+    },
+    {
+      "login": "ghuntley",
+      "name": "Geoffrey Huntley",
+      "avatar_url": "https://avatars.githubusercontent.com/u/127353?v=4",
+      "profile": "https://www.ghuntley.com/",
+      "contributions": [
+        "ideas"
+      ]
     }
   ],
   "contributorsPerLine": 7,
