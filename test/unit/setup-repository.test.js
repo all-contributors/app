@@ -48,8 +48,15 @@ describe('Setup Repository', () => {
 
     expect(Repository.prototype.getRef).toHaveBeenCalledWith(mockBranchName);
     expect(Repository.prototype.deleteBranch).toHaveBeenCalledTimes(1);
-    expect(Repository.prototype.setBaseBranch).toHaveBeenCalledTimes(1);
+    expect(Repository.prototype.deleteBranch).toHaveBeenCalledWith({
+      branchName: mockBranchName,
+    });
+    expect(Repository.prototype.setBaseBranch).not.toHaveBeenCalled();
     expect(Repository.prototype.getPullRequestsBy).toHaveBeenCalledTimes(1);
+    expect(Repository.prototype.getPullRequestsBy).toHaveBeenCalledWith({
+      branchName: mockBranchName,
+      state: 'open',
+    });
   });
 
   it('should use existing branch only if pr for it was not merged yet', async () => {
@@ -61,6 +68,10 @@ describe('Setup Repository', () => {
     expect(Repository.prototype.getRef).toHaveBeenCalledWith(mockBranchName);
     expect(Repository.prototype.deleteBranch).not.toHaveBeenCalled();
     expect(Repository.prototype.getPullRequestsBy).toHaveBeenCalledTimes(1);
+    expect(Repository.prototype.getPullRequestsBy).toHaveBeenCalledWith({
+      branchName: mockBranchName,
+      state: 'open',
+    });
     expect(Repository.prototype.setBaseBranch).toHaveBeenCalledTimes(1);
   });
 });
