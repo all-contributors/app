@@ -12,7 +12,7 @@ import {
 } from '../../lib/webhook-payload-fields.js';
 
 const openapi = schemas['api.github.com'];
-const fixturesDir = join(dirname(fileURLToPath(import.meta.url)), '../fixtures');
+const fixturesDir = join(import.meta.dirname, '../fixtures');
 
 // Structure only — we don't check types or values.
 const installationFields = Object.values(installation);
