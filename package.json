@@ -15,6 +15,9 @@
   },
   "author": "Jake Bolam <jake.bolam@gmail.com> (https://jakebolam.com)",
   "type": "module",
+  "exports": {
+    ".": "./app.js"
+  },
   "scripts": {
     "format": "oxfmt",
     "lint": "eslint .",

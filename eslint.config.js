@@ -68,11 +68,6 @@ export default defineConfig([
   {
     extends: [packageJson.configs.recommended, packageJson.configs.stylistic],
     files: ['package.json'],
-    rules: {
-      // TODO: Tech debt that we'll want to address in the future.
-      // https://github.com/all-contributors/app/issues/637
-      'package-json/require-exports': 'off',
-    },
   },
   {
     extends: [markdown.configs.recommended],
