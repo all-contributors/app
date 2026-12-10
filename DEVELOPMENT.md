@@ -25,6 +25,25 @@ nvm use 24
 pnpm install
 ```
 
+### Check the CLI version used by the app
+
+After installing the app's dependencies, run this from the app repository:
+
+```sh
+pnpm list --depth 0 @all-contributors/cli
+```
+
+The output reports the installed version of the CLI package the bot calls.
+The version range in `package.json` describes which versions are allowed.
+
+When investigating a bot-generated pull request, use the commit from the
+deployment that handled the request. Check that commit's `pnpm-lock.yaml`
+for the `version` of `@all-contributors/cli` under the root importer
+(`importers` > `.` > `dependencies`). To reproduce that dependency version
+locally, install from the same commit with `pnpm install --frozen-lockfile`
+and run the command above. Include the app commit and resolved CLI version
+in your bug report when both are available.
+
 ### Run the bot
 
 Start the bot locally with:
