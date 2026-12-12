@@ -1,10 +1,75 @@
 import { describe, expect, test } from 'vitest';
 
 import {
+  formatNames,
+  generateContributorsLines,
+  generateContributorsTitle,
   generatePrBody,
   generatePrTitle,
   generateValidProfileLink,
 } from '../../lib/modules/helpers.js';
+
+describe('formatNames', () => {
+  test('returns the name alone - with 1 name', () => {
+    expect(formatNames(['jane'])).toEqual('jane');
+  });
+
+  test('joins with "and" and no comma - with 2 names', () => {
+    expect(formatNames(['jane', 'sam'])).toEqual('jane and sam');
+  });
+
+  test('lists every name - with 3 names', () => {
+    expect(formatNames(['jane', 'sam', 'lu'])).toEqual('jane, sam, and lu');
+  });
+
+  test('shows first 2 names plus a count - with 4 or more names', () => {
+    expect(formatNames(['jane', 'sam', 'lu', 'kai', 'ana'])).toEqual('jane, sam, and 3 more');
+  });
+});
+
+describe('generateContributorsTitle', () => {
+  test('keeps contribution types - with 1 person', () => {
+    const people = [{ who: 'jane', contributions: ['code', 'doc'] }];
+
+    expect(generateContributorsTitle(people)).toEqual(
+      'add jane as a contributor for code, and doc',
+    );
+  });
+
+  test('lists names only - with 2 people', () => {
+    const people = [
+      { who: 'jane', contributions: ['code'] },
+      { who: 'sam', contributions: ['doc'] },
+    ];
+
+    expect(generateContributorsTitle(people)).toEqual('add jane and sam as contributors');
+  });
+
+  test('shortens the names - with 4 or more people', () => {
+    const people = ['jane', 'sam', 'lu', 'kai'].map((who) => ({ who, contributions: ['code'] }));
+
+    expect(generateContributorsTitle(people)).toEqual('add jane, sam, and 2 more as contributors');
+  });
+});
+
+describe('generateContributorsLines', () => {
+  test('returns one line - with 1 person', () => {
+    const people = [{ who: 'jane', contributions: ['code', 'doc'] }];
+
+    expect(generateContributorsLines(people)).toEqual('Adds @jane as a contributor for code, doc.');
+  });
+
+  test('returns one line per person - with 2 people', () => {
+    const people = [
+      { who: 'jane', contributions: ['code'] },
+      { who: 'sam', contributions: ['doc'] },
+    ];
+
+    expect(generateContributorsLines(people)).toEqual(
+      'Adds @jane as a contributor for code.\nAdds @sam as a contributor for doc.',
+    );
+  });
+});
 
 describe('generatePrBody', () => {
   const message = 'This is a test';

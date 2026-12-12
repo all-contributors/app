@@ -656,58 +656,51 @@ describe('issue_comment event', () => {
   });
 
   test('Happy path, add correct new multiple contributors', async () => {
+    // One comment adds two people: expect one branch, one write per file and one PR
     const mock = nock('https://api.github.com')
       .get(
-        `/repos/all-contributors/all-contributors-bot/git/ref/heads%2Fall-contributors%2Fadd-gr2m`,
-      )
-      .reply(404)
-
-      .get(
-        `/repos/all-contributors/all-contributors-bot/git/ref/heads%2Fall-contributors%2Fadd-tenshiamd`,
+        `/repos/all-contributors/all-contributors-bot/git/ref/heads%2Fall-contributors%2Fadd-tenshiamd-and-1-more`,
       )
       .reply(404)
 
       .get('/repos/all-contributors/all-contributors-bot/contents/.all-contributorsrc?ref=master')
-      .twice()
       .reply(200, reposGetContentsAllContributorsRCdata)
-
-      .get('/users/gr2m')
-      .reply(200, usersGetByUsernameGr2mData)
 
       .get('/users/tenshiamd')
       .reply(200, usersGetByUsernameTenshiamdData)
 
+      .get('/users/gr2m')
+      .reply(200, usersGetByUsernameGr2mData)
+
       .get('/repos/all-contributors/all-contributors-bot/contents/README.md?ref=master')
-      .twice()
       .reply(200, reposGetContentsREADMEMDdata)
 
       .get(`/repos/all-contributors/all-contributors-bot/git/ref/heads%2Fmaster`)
-      .twice()
       .reply(200, gitGetRefdata)
 
       .post(`/repos/all-contributors/all-contributors-bot/git/refs`)
-      .twice()
       .reply(201, async (request) => {
         expect(await request.json()).toMatchSnapshot('request body');
         return gitCreateRefdata;
       })
 
       .put(`/repos/all-contributors/all-contributors-bot/contents/.all-contributorsrc`)
-      .twice()
       .reply(200, async (request) => {
-        expect(await request.json()).toMatchSnapshot('request body');
+        const body = await request.json();
+        const config = Buffer.from(body.content, 'base64').toString();
+        expect(config).toContain('"login": "tenshiamd"');
+        expect(config).toContain('"login": "gr2m"');
+        expect(body).toMatchSnapshot('request body');
         return reposUpdateFiledata;
       })
 
       .put(`/repos/all-contributors/all-contributors-bot/contents/README.md`)
-      .twice()
       .reply(200, async (request) => {
         expect(await request.json()).toMatchSnapshot('request body');
         return reposUpdateFiledata;
       })
 
       .post(`/repos/all-contributors/all-contributors-bot/pulls`)
-      .twice()
       .reply(201, async (request) => {
         expect(await request.json()).toMatchSnapshot('request body');
         return pullsCreatedata;
@@ -726,5 +719,76 @@ describe('issue_comment event', () => {
 
     expect(mock.activeMocks()).toStrictEqual([]);
     expect(output).toMatchSnapshot('logs');
+  });
+
+  test('Mixed path, one new contributor and one who already has the type', async () => {
+    // jakebolam already has `code` in the fixture config; gr2m is new
+    const payload = structuredClone(issueCommentCreatedExistContributorPayload);
+    payload.comment.body =
+      '@all-contributors please add jakebolam for code. please add gr2m for design';
+
+    const mock = nock('https://api.github.com')
+      .get(
+        `/repos/all-contributors/all-contributors-bot/git/ref/heads%2Fall-contributors%2Fadd-jakebolam-and-1-more`,
+      )
+      .reply(404)
+
+      .get('/repos/all-contributors/all-contributors-bot/contents/.all-contributorsrc?ref=master')
+      .reply(200, reposGetContentsAllContributorsRCdata)
+
+      .get('/users/jakebolam')
+      .reply(200, usersGetByUsernameJakeBolamdata)
+
+      .get('/users/gr2m')
+      .reply(200, usersGetByUsernameGr2mData)
+
+      .get('/repos/all-contributors/all-contributors-bot/contents/README.md?ref=master')
+      .reply(200, reposGetContentsREADMEMDdata)
+
+      .get(`/repos/all-contributors/all-contributors-bot/git/ref/heads%2Fmaster`)
+      .reply(200, gitGetRefdata)
+
+      .post(`/repos/all-contributors/all-contributors-bot/git/refs`)
+      .reply(201, gitCreateRefdata)
+
+      .put(`/repos/all-contributors/all-contributors-bot/contents/.all-contributorsrc`)
+      .reply(200, async (request) => {
+        const body = await request.json();
+        const config = Buffer.from(body.content, 'base64').toString();
+        expect(config).toContain('"login": "gr2m"');
+        return reposUpdateFiledata;
+      })
+
+      .put(`/repos/all-contributors/all-contributors-bot/contents/README.md`)
+      .reply(200, reposUpdateFiledata)
+
+      .post(`/repos/all-contributors/all-contributors-bot/pulls`)
+      .reply(201, async (request) => {
+        const body = await request.json();
+        // Only the new person is in the PR
+        expect(body.title).toContain('add gr2m as a contributor');
+        expect(body.body).not.toContain('@jakebolam');
+        return pullsCreatedata;
+      })
+
+      .post('/repos/all-contributors/all-contributors-bot/issues/1/comments')
+      .reply(200, async (request) => {
+        const body = (await request.json()).body;
+        expect(body).toContain('@jakebolam already contributed before to code');
+        expect(body).toContain('Adding @gr2m for design');
+        expect(body).toContain('for these changes!');
+      });
+
+    await probot.receive({
+      name: 'issue_comment',
+      id: '1',
+      payload,
+    });
+
+    expect(mock.activeMocks()).toStrictEqual([]);
+    expect(output.map((line) => line.msg)).toEqual([
+      'jakebolam already have code',
+      'gr2m added for design',
+    ]);
   });
 });
