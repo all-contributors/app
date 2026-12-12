@@ -15,6 +15,7 @@ import issueCommentCreatedNotForAppPayload from '../fixtures/issue_comment.creat
 import issueCommentCreatedPayloadUnknownContribution from '../fixtures/issue_comment.created-unknown-contribution.json';
 import issueCommentCreatedExistContributorPayload from '../fixtures/issue_comment.created.exist-contributor.json';
 import issueCommentCreatedPayload from '../fixtures/issue_comment.created.json';
+import issueCommentCreatedSecondCommentPayload from '../fixtures/issue_comment.created.second-comment.json';
 import issueCommentCreatedPayloadUnknownIntention from '../fixtures/issue_commented.created.unknown-intention.json';
 import pullsCreatedata from '../fixtures/pulls.create.json';
 import reposGetContentsAllContributorsRCdata26files from '../fixtures/repos.getContents.all-contributorsrc-26-files.json';
@@ -423,6 +424,75 @@ describe('issue_comment event', () => {
 
     expect(mock.activeMocks()).toStrictEqual([]);
     expect(output).toMatchSnapshot('logs');
+  });
+
+  test('Happy path, second comment adds a new type for existing contributor to an existing PR if it is open.', async () => {
+    const deleteScope = nock('https://api.github.com')
+      .delete(
+        '/repos/all-contributors/all-contributors-bot/git/refs/heads%2Fall-contributors%2Fadd-jakebolam',
+      )
+      .reply(204);
+    const mock = nock('https://api.github.com')
+      .get(
+        `/repos/all-contributors/all-contributors-bot/git/ref/heads%2Fall-contributors%2Fadd-jakebolam`,
+      )
+      .reply(200, gitGetRefdata)
+
+      .get('/repos/all-contributors/all-contributors-bot/contents/.all-contributorsrc')
+      .query({ ref: 'all-contributors/add-jakebolam' })
+      .reply(200, reposGetContentsAllContributorsRCdata)
+
+      .get('/users/jakebolam')
+      .reply(200, usersGetByUsernameJakeBolamdata)
+
+      .get('/repos/all-contributors/all-contributors-bot/contents/README.md')
+      .query({ ref: 'all-contributors/add-jakebolam' })
+      .reply(200, reposGetContentsREADMEMDdata)
+
+      .get('/repos/all-contributors/all-contributors-bot/pulls')
+      .query({
+        state: 'open',
+        head: 'all-contributors:all-contributors/add-jakebolam',
+      })
+      // called twice: once in setupRepository, once to get the existing PR's URL
+      .times(2)
+      .reply(200, [
+        {
+          html_url: 'https://github.com/all-contributors/all-contributors-bot/pull/1',
+        },
+      ])
+
+      .put(`/repos/all-contributors/all-contributors-bot/contents/.all-contributorsrc`)
+      .reply(200, async (request) => {
+        expect(await request.json()).toMatchSnapshot('request body');
+        return reposUpdateFiledata;
+      })
+
+      .put(`/repos/all-contributors/all-contributors-bot/contents/README.md`)
+      .reply(200, async (request) => {
+        expect(await request.json()).toMatchSnapshot('request body');
+        return reposUpdateFiledata;
+      })
+
+      .post(`/repos/all-contributors/all-contributors-bot/pulls`)
+      .reply(422, async (request) => {
+        expect(await request.json()).toMatchSnapshot('request body');
+      })
+
+      .post('/repos/all-contributors/all-contributors-bot/issues/1/comments')
+      .reply(200, async (request) => {
+        expect(await request.json()).toMatchSnapshot('request body');
+      });
+
+    await probot.receive({
+      name: 'issue_comment',
+      id: '1',
+      payload: issueCommentCreatedSecondCommentPayload,
+    });
+    expect(deleteScope.isDone()).toBe(false);
+    expect(mock.activeMocks()).toStrictEqual([]);
+    expect(output).toMatchSnapshot('logs');
+    nock.cleanAll();
   });
 
   test('Fail path, add existing contributor with already exist contribution type', async () => {
