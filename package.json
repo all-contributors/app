@@ -52,7 +52,7 @@
     "eslint-plugin-yml": "3.10.1",
     "globals": "17.15.0",
     "jiti": "2.7.0",
-    "knip": "6.53.0",
+    "knip": "6.54.0",
     "lint-staged": "17.7.0",
     "nock": "15.0.7",
     "oxfmt": "0.82.0",
