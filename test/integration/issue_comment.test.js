@@ -97,6 +97,10 @@ describe('issue_comment event', () => {
         return reposUpdateFiledata;
       })
 
+      // Default branch config, read to build the PR title
+      .get('/repos/all-contributors/all-contributors-bot/contents/.all-contributorsrc?ref=master')
+      .reply(200, reposGetContentsAllContributorsRCdata)
+
       .post(`/repos/all-contributors/all-contributors-bot/pulls`)
       .reply(201, async (request) => {
         expect(await request.json()).toMatchSnapshot('request body');
@@ -154,6 +158,10 @@ describe('issue_comment event', () => {
         expect(await request.json()).toMatchSnapshot('request body');
         return reposUpdateFiledata;
       })
+
+      // Default branch config, read to build the PR title
+      .get('/repos/all-contributors/all-contributors-bot/contents/.all-contributorsrc?ref=master')
+      .reply(404)
 
       .post(`/repos/all-contributors/all-contributors-bot/pulls`)
       .reply(201, async (request) => {
@@ -342,6 +350,10 @@ describe('issue_comment event', () => {
         return reposUpdateFiledata;
       })
 
+      // Default branch config, read to build the PR title
+      .get('/repos/all-contributors/all-contributors-bot/contents/.all-contributorsrc?ref=master')
+      .reply(200, reposGetContentsAllContributorsRCdata)
+
       .post(`/repos/all-contributors/all-contributors-bot/pulls`)
       .reply(201, async (request) => {
         expect(await request.json()).toMatchSnapshot('request body');
@@ -386,11 +398,13 @@ describe('issue_comment event', () => {
         state: 'open',
         head: 'all-contributors:all-contributors/add-jakebolam',
       })
-      // called twice: once in setupRepository, once to get the existing PR's URL
+      // called twice: once in setupRepository, once to get the existing PR to update
       .times(2)
       .reply(200, [
         {
+          number: 1,
           html_url: 'https://github.com/all-contributors/all-contributors-bot/pull/1',
+          body: 'Adds @jakebolam as a contributor for code.\n\nThis was requested by jakebolam [in this comment](https://github.com/all-contributors/all-contributors-bot/pull/1#issuecomment-1)',
         },
       ])
 
@@ -406,9 +420,20 @@ describe('issue_comment event', () => {
         return reposUpdateFiledata;
       })
 
+      // Default branch config, read to build the PR title
+      .get('/repos/all-contributors/all-contributors-bot/contents/.all-contributorsrc?ref=master')
+      .reply(200, reposGetContentsAllContributorsRCdata)
+
       .post(`/repos/all-contributors/all-contributors-bot/pulls`)
       .reply(422, async (request) => {
         expect(await request.json()).toMatchSnapshot('request body');
+      })
+
+      // The bot updates the open PR's title and body
+      .patch('/repos/all-contributors/all-contributors-bot/pulls/1')
+      .reply(200, async (request) => {
+        expect(await request.json()).toMatchSnapshot('request body');
+        return {};
       })
 
       .post('/repos/all-contributors/all-contributors-bot/issues/1/comments')
@@ -454,11 +479,13 @@ describe('issue_comment event', () => {
         state: 'open',
         head: 'all-contributors:all-contributors/add-jakebolam',
       })
-      // called twice: once in setupRepository, once to get the existing PR's URL
+      // called twice: once in setupRepository, once to get the existing PR to update
       .times(2)
       .reply(200, [
         {
+          number: 1,
           html_url: 'https://github.com/all-contributors/all-contributors-bot/pull/1',
+          body: 'Adds @jakebolam as a contributor for code.\n\nThis was requested by jakebolam [in this comment](https://github.com/all-contributors/all-contributors-bot/pull/1#issuecomment-1)\n\n[skip ci]',
         },
       ])
 
@@ -474,9 +501,20 @@ describe('issue_comment event', () => {
         return reposUpdateFiledata;
       })
 
+      // Default branch config, read to build the PR title
+      .get('/repos/all-contributors/all-contributors-bot/contents/.all-contributorsrc?ref=master')
+      .reply(200, reposGetContentsAllContributorsRCdata)
+
       .post(`/repos/all-contributors/all-contributors-bot/pulls`)
       .reply(422, async (request) => {
         expect(await request.json()).toMatchSnapshot('request body');
+      })
+
+      // The bot updates the open PR's title and body
+      .patch('/repos/all-contributors/all-contributors-bot/pulls/1')
+      .reply(200, async (request) => {
+        expect(await request.json()).toMatchSnapshot('request body');
+        return {};
       })
 
       .post('/repos/all-contributors/all-contributors-bot/issues/1/comments')
@@ -613,6 +651,10 @@ describe('issue_comment event', () => {
         return reposUpdateFiledata;
       })
 
+      // Default branch config, read to build the PR title
+      .get('/repos/all-contributors/all-contributors-bot/contents/.all-contributorsrc?ref=master')
+      .reply(200, reposGetContentsAllContributorsRCdata)
+
       .post(`/repos/all-contributors/all-contributors-bot/pulls`)
       .reply(201, async (request) => {
         expect(await request.json()).toMatchSnapshot('request body');
@@ -670,6 +712,10 @@ describe('issue_comment event', () => {
         expect(await request.json()).toMatchSnapshot('request body');
         return reposUpdateFiledata;
       })
+
+      // Default branch config, read to build the PR title
+      .get('/repos/all-contributors/all-contributors-bot/contents/.all-contributorsrc?ref=master')
+      .reply(200, reposGetContentsAllContributorsRCdataSkipCiFalse)
 
       .post(`/repos/all-contributors/all-contributors-bot/pulls`)
       .reply(201, async (request) => {
@@ -770,6 +816,10 @@ describe('issue_comment event', () => {
         return reposUpdateFiledata;
       })
 
+      // Default branch config, read to build the PR title
+      .get('/repos/all-contributors/all-contributors-bot/contents/.all-contributorsrc?ref=master')
+      .reply(200, reposGetContentsAllContributorsRCdata)
+
       .post(`/repos/all-contributors/all-contributors-bot/pulls`)
       .reply(201, async (request) => {
         expect(await request.json()).toMatchSnapshot('request body');
@@ -831,6 +881,10 @@ describe('issue_comment event', () => {
 
       .put(`/repos/all-contributors/all-contributors-bot/contents/README.md`)
       .reply(200, reposUpdateFiledata)
+
+      // Default branch config, read to build the PR title
+      .get('/repos/all-contributors/all-contributors-bot/contents/.all-contributorsrc?ref=master')
+      .reply(200, reposGetContentsAllContributorsRCdata)
 
       .post(`/repos/all-contributors/all-contributors-bot/pulls`)
       .reply(201, async (request) => {
