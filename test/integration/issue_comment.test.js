@@ -787,7 +787,7 @@ describe('issue_comment event', () => {
 
     expect(mock.activeMocks()).toStrictEqual([]);
     expect(output.map((line) => line.msg)).toEqual([
-      'jakebolam already have code',
+      'jakebolam already has code',
       'gr2m added for design',
     ]);
   });
