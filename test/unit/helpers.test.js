@@ -7,6 +7,7 @@ import {
   generatePrBody,
   generatePrTitle,
   generateValidProfileLink,
+  getChangedContributors,
 } from '../../lib/modules/helpers.js';
 
 describe('helpers', () => {
@@ -200,6 +201,48 @@ describe('helpers', () => {
       let validUrl = generateValidProfileLink(url, null);
 
       expect(validUrl).toEqual('');
+    });
+  });
+
+  describe('getChangedContributors', () => {
+    const baseContributors = [
+      { login: 'jane', contributions: ['code'] },
+      { login: 'kim', contributions: ['doc'] },
+    ];
+
+    test('returns only the new types - person on the default branch', () => {
+      const branchContributors = [{ login: 'jane', contributions: ['code', 'review'] }];
+
+      expect(getChangedContributors(branchContributors, baseContributors)).toEqual([
+        { who: 'jane', contributions: ['review'] },
+      ]);
+    });
+
+    test('returns every type - person new on the branch', () => {
+      const branchContributors = [{ login: 'sam', contributions: ['design', 'code'] }];
+
+      expect(getChangedContributors(branchContributors, baseContributors)).toEqual([
+        { who: 'sam', contributions: ['design', 'code'] },
+      ]);
+    });
+
+    test('skips people with no new types', () => {
+      const branchContributors = [{ login: 'kim', contributions: ['doc'] }];
+
+      expect(getChangedContributors(branchContributors, baseContributors)).toEqual([]);
+    });
+
+    test('returns everyone changed, in branch order - mixed list', () => {
+      const branchContributors = [
+        { login: 'jane', contributions: ['code', 'review'] },
+        { login: 'kim', contributions: ['doc'] },
+        { login: 'sam', contributions: ['design'] },
+      ];
+
+      expect(getChangedContributors(branchContributors, baseContributors)).toEqual([
+        { who: 'jane', contributions: ['review'] },
+        { who: 'sam', contributions: ['design'] },
+      ]);
     });
   });
 });
