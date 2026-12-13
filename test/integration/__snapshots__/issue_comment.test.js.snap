@@ -464,9 +464,9 @@ exports[`issue_comment event > Happy path, add correct new contributor > request
 exports[`issue_comment event > Happy path, add correct new contributor > request body 4`] = `
 {
   "base": "master",
-  "body": "Adds @jakebolam as a contributor for code, doc, infra.
+  "body": "This pull request was opened by the [all-contributors bot](https://allcontributors.org/docs/en/bot/usage) to add people to your contributors list. It adds:
 
-This was requested by jakebolam [in this comment](https://github.com/all-contributors/all-contributors-bot/pull/1#issuecomment-453012966)",
+- @jakebolam for code, doc, infra ([requested by @jakebolam](https://github.com/all-contributors/all-contributors-bot/pull/1#issuecomment-453012966))",
   "head": "all-contributors/add-jakebolam",
   "maintainer_can_modify": true,
   "title": "docs: add jakebolam as a contributor for doc",
@@ -560,9 +560,9 @@ exports[`issue_comment event > Happy path, add correct new contributor, but bran
 exports[`issue_comment event > Happy path, add correct new contributor, but branch exists > request body 4`] = `
 {
   "base": "master",
-  "body": "Adds @jakebolam as a contributor for code, doc, infra.
+  "body": "This pull request was opened by the [all-contributors bot](https://allcontributors.org/docs/en/bot/usage) to add people to your contributors list. It adds:
 
-This was requested by jakebolam [in this comment](https://github.com/all-contributors/all-contributors-bot/pull/1#issuecomment-453012966)",
+- @jakebolam for code, doc, infra ([requested by @jakebolam](https://github.com/all-contributors/all-contributors-bot/pull/1#issuecomment-453012966))",
   "head": "all-contributors/add-jakebolam",
   "maintainer_can_modify": true,
   "title": "docs: add jakebolam as a contributor for doc",
@@ -649,9 +649,9 @@ exports[`issue_comment event > Happy path, add correct new contributor, but bran
 exports[`issue_comment event > Happy path, add correct new contributor, but branch exists and PR is open > request body 3`] = `
 {
   "base": "master",
-  "body": "Adds @jakebolam as a contributor for code, doc, infra.
+  "body": "This pull request was opened by the [all-contributors bot](https://allcontributors.org/docs/en/bot/usage) to add people to your contributors list. It adds:
 
-This was requested by jakebolam [in this comment](https://github.com/all-contributors/all-contributors-bot/pull/1#issuecomment-453012966)",
+- @jakebolam for code, doc, infra ([requested by @jakebolam](https://github.com/all-contributors/all-contributors-bot/pull/1#issuecomment-453012966))",
   "head": "all-contributors/add-jakebolam",
   "maintainer_can_modify": true,
   "title": "docs: add jakebolam as a contributor for doc",
@@ -660,13 +660,10 @@ This was requested by jakebolam [in this comment](https://github.com/all-contrib
 
 exports[`issue_comment event > Happy path, add correct new contributor, but branch exists and PR is open > request body 4`] = `
 {
-  "body": "Adds @jakebolam as a contributor for code.
+  "body": "This pull request was opened by the all-contributors bot. It adds:
 
-This was requested by jakebolam [in this comment](https://github.com/all-contributors/all-contributors-bot/pull/1#issuecomment-1)
-
-Adds @jakebolam as a contributor for code, doc, infra.
-
-This was requested by jakebolam [in this comment](https://github.com/all-contributors/all-contributors-bot/pull/1#issuecomment-453012966)",
+- @jakebolam for code ([requested by @jakebolam](https://github.com/all-contributors/all-contributors-bot/pull/1#issuecomment-1))
+- @jakebolam for code, doc, infra ([requested by @jakebolam](https://github.com/all-contributors/all-contributors-bot/pull/1#issuecomment-453012966))",
   "title": "docs: add jakebolam as a contributor for doc",
 }
 `;
@@ -757,9 +754,9 @@ exports[`issue_comment event > Happy path, add correct new contributor, no allco
 exports[`issue_comment event > Happy path, add correct new contributor, no allcontributors file (repo needs init first) > request body 4`] = `
 {
   "base": "master",
-  "body": "Adds @jakebolam as a contributor for code, doc, infra.
+  "body": "This pull request was opened by the [all-contributors bot](https://allcontributors.org/docs/en/bot/usage) to add people to your contributors list. It adds:
 
-This was requested by jakebolam [in this comment](https://github.com/all-contributors/all-contributors-bot/pull/1#issuecomment-453012966)
+- @jakebolam for code, doc, infra ([requested by @jakebolam](https://github.com/all-contributors/all-contributors-bot/pull/1#issuecomment-453012966))
 
 [skip ci]",
   "head": "all-contributors/add-jakebolam",
@@ -862,10 +859,10 @@ exports[`issue_comment event > Happy path, add correct new multiple contributors
 exports[`issue_comment event > Happy path, add correct new multiple contributors > request body 4`] = `
 {
   "base": "master",
-  "body": "Adds @tenshiamd as a contributor for code, doc, infra.
-Adds @gr2m as a contributor for design, test.
+  "body": "This pull request was opened by the [all-contributors bot](https://allcontributors.org/docs/en/bot/usage) to add people to your contributors list. It adds:
 
-This was requested by jakebolam [in this comment](https://github.com/all-contributors/all-contributors-bot/pull/1#issuecomment-453012966)",
+- @tenshiamd for code, doc, infra ([requested by @jakebolam](https://github.com/all-contributors/all-contributors-bot/pull/1#issuecomment-453012966))
+- @gr2m for design, test ([requested by @jakebolam](https://github.com/all-contributors/all-contributors-bot/pull/1#issuecomment-453012966))",
   "head": "all-contributors/add-tenshiamd-and-1-more",
   "maintainer_can_modify": true,
   "title": "docs: add tenshiamd and gr2m as contributors",
@@ -934,25 +931,22 @@ exports[`issue_comment event > Happy path, second comment adds a new type for ex
 exports[`issue_comment event > Happy path, second comment adds a new type for existing contributor to an existing PR if it is open. > request body 3`] = `
 {
   "base": "master",
-  "body": "Adds @jakebolam as a contributor for review.
+  "body": "This pull request was opened by the [all-contributors bot](https://allcontributors.org/docs/en/bot/usage) to add people to your contributors list. It adds:
 
-This was requested by jakebolam [in this comment](https://github.com/all-contributors/all-contributors-bot/pull/1#issuecomment-453012966)",
+- @jakebolam for review ([requested by @jakebolam](https://github.com/all-contributors/all-contributors-bot/pull/1#issuecomment-453012966))",
   "head": "all-contributors/add-jakebolam",
   "maintainer_can_modify": true,
-  "title": "docs: add jakebolam as a contributor for review",
+  "title": "docs: add jakebolam as a contributor for code and review",
 }
 `;
 
 exports[`issue_comment event > Happy path, second comment adds a new type for existing contributor to an existing PR if it is open. > request body 4`] = `
 {
-  "body": "Adds @jakebolam as a contributor for code.
+  "body": "This pull request was opened by the all-contributors bot. It adds:
 
-This was requested by jakebolam [in this comment](https://github.com/all-contributors/all-contributors-bot/pull/1#issuecomment-1)
-
-Adds @jakebolam as a contributor for review.
-
-This was requested by jakebolam [in this comment](https://github.com/all-contributors/all-contributors-bot/pull/1#issuecomment-453012966)",
-  "title": "docs: add jakebolam as a contributor for review",
+- @jakebolam for code ([requested by @jakebolam](https://github.com/all-contributors/all-contributors-bot/pull/1#issuecomment-1))
+- @jakebolam for review ([requested by @jakebolam](https://github.com/all-contributors/all-contributors-bot/pull/1#issuecomment-453012966))",
+  "title": "docs: add jakebolam as a contributor for code and review",
 }
 `;
 
@@ -1075,9 +1069,9 @@ exports[`issue_comment event > User has no name and blog > request body 3`] = `
 exports[`issue_comment event > User has no name and blog > request body 4`] = `
 {
   "base": "master",
-  "body": "Adds @jakebolam as a contributor for code, doc, infra.
+  "body": "This pull request was opened by the [all-contributors bot](https://allcontributors.org/docs/en/bot/usage) to add people to your contributors list. It adds:
 
-This was requested by jakebolam [in this comment](https://github.com/all-contributors/all-contributors-bot/pull/1#issuecomment-453012966)",
+- @jakebolam for code, doc, infra ([requested by @jakebolam](https://github.com/all-contributors/all-contributors-bot/pull/1#issuecomment-453012966))",
   "head": "all-contributors/add-jakebolam",
   "maintainer_can_modify": true,
   "title": "docs: add jakebolam as a contributor for doc",
@@ -1192,9 +1186,9 @@ exports[`issue_comment event > skipCi=false > request body 3`] = `
 exports[`issue_comment event > skipCi=false > request body 4`] = `
 {
   "base": "master",
-  "body": "Adds @jakebolam as a contributor for code, doc, infra.
+  "body": "This pull request was opened by the [all-contributors bot](https://allcontributors.org/docs/en/bot/usage) to add people to your contributors list. It adds:
 
-This was requested by jakebolam [in this comment](https://github.com/all-contributors/all-contributors-bot/pull/1#issuecomment-453012966)",
+- @jakebolam for code, doc, infra ([requested by @jakebolam](https://github.com/all-contributors/all-contributors-bot/pull/1#issuecomment-453012966))",
   "head": "all-contributors/add-jakebolam",
   "maintainer_can_modify": true,
   "title": "docs: add jakebolam as a contributor for doc",

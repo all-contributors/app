@@ -404,7 +404,7 @@ describe('issue_comment event', () => {
         {
           number: 1,
           html_url: 'https://github.com/all-contributors/all-contributors-bot/pull/1',
-          body: 'Adds @jakebolam as a contributor for code.\n\nThis was requested by jakebolam [in this comment](https://github.com/all-contributors/all-contributors-bot/pull/1#issuecomment-1)',
+          body: 'This pull request was opened by the all-contributors bot. It adds:\n\n- @jakebolam for code ([requested by @jakebolam](https://github.com/all-contributors/all-contributors-bot/pull/1#issuecomment-1))',
         },
       ])
 
@@ -452,6 +452,17 @@ describe('issue_comment event', () => {
   });
 
   test('Happy path, second comment adds a new type for existing contributor to an existing PR if it is open.', async () => {
+    // The default branch before this PR: jakebolam doesn't have `code` yet,
+    // because the first comment's request (already on the PR branch) added it
+    const defaultBranchConfig = JSON.parse(
+      Buffer.from(reposGetContentsAllContributorsRCdata.content, 'base64').toString(),
+    );
+    defaultBranchConfig.contributors[0].contributions = ['ideas', 'infra', 'test'];
+    const reposGetContentsDefaultBranchRCdata = {
+      ...reposGetContentsAllContributorsRCdata,
+      content: Buffer.from(JSON.stringify(defaultBranchConfig, null, 2)).toString('base64'),
+    };
+
     const deleteScope = nock('https://api.github.com')
       .delete(
         '/repos/all-contributors/all-contributors-bot/git/refs/heads%2Fall-contributors%2Fadd-jakebolam',
@@ -485,7 +496,7 @@ describe('issue_comment event', () => {
         {
           number: 1,
           html_url: 'https://github.com/all-contributors/all-contributors-bot/pull/1',
-          body: 'Adds @jakebolam as a contributor for code.\n\nThis was requested by jakebolam [in this comment](https://github.com/all-contributors/all-contributors-bot/pull/1#issuecomment-1)\n\n[skip ci]',
+          body: 'This pull request was opened by the all-contributors bot. It adds:\n\n- @jakebolam for code ([requested by @jakebolam](https://github.com/all-contributors/all-contributors-bot/pull/1#issuecomment-1))\n\n[skip ci]',
         },
       ])
 
@@ -503,7 +514,7 @@ describe('issue_comment event', () => {
 
       // Default branch config, read to build the PR title
       .get('/repos/all-contributors/all-contributors-bot/contents/.all-contributorsrc?ref=master')
-      .reply(200, reposGetContentsAllContributorsRCdata)
+      .reply(200, reposGetContentsDefaultBranchRCdata)
 
       .post(`/repos/all-contributors/all-contributors-bot/pulls`)
       .reply(422, async (request) => {
@@ -513,7 +524,11 @@ describe('issue_comment event', () => {
       // The bot updates the open PR's title and body
       .patch('/repos/all-contributors/all-contributors-bot/pulls/1')
       .reply(200, async (request) => {
-        expect(await request.json()).toMatchSnapshot('request body');
+        const body = await request.json();
+        // The title covers both comments: code (first) and review (this one)
+        expect(body.title).toContain('code');
+        expect(body.title).toContain('review');
+        expect(body).toMatchSnapshot('request body');
         return {};
       })
 
@@ -891,7 +906,7 @@ describe('issue_comment event', () => {
         const body = await request.json();
         // Only the new person is in the PR
         expect(body.title).toContain('add gr2m as a contributor');
-        expect(body.body).not.toContain('@jakebolam');
+        expect(body.body).not.toContain('- @jakebolam for');
         return pullsCreatedata;
       })
 
