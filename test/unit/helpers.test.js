@@ -1,131 +1,205 @@
 import { describe, expect, test } from 'vitest';
 
 import {
+  formatNames,
+  generateContributorsLines,
+  generateContributorsTitle,
   generatePrBody,
   generatePrTitle,
   generateValidProfileLink,
 } from '../../lib/modules/helpers.js';
 
-describe('generatePrBody', () => {
-  const message = 'This is a test';
+describe('helpers', () => {
+  describe('formatNames', () => {
+    test('returns the name alone - with 1 name', () => {
+      expect(formatNames(['jane'])).toEqual('jane');
+    });
 
-  test('returns message without skip ci', async () => {
-    const prBodyMessage = generatePrBody(message, false);
+    test('joins with "and" and no comma - with 2 names', () => {
+      expect(formatNames(['jane', 'sam'])).toEqual('jane and sam');
+    });
 
-    expect(prBodyMessage).toEqual(message);
+    test('lists every name - with 3 names', () => {
+      expect(formatNames(['jane', 'sam', 'lu'])).toEqual('jane, sam, and lu');
+    });
+
+    test('shows first 2 names plus a count - with 4 or more names', () => {
+      expect(formatNames(['jane', 'sam', 'lu', 'kai', 'ana'])).toEqual('jane, sam, and 3 more');
+    });
   });
 
-  test('returns message with skip ci', async () => {
-    const prBodyMessage = generatePrBody(message, true);
+  describe('generateContributorsTitle', () => {
+    test('keeps contribution types - with 1 person', () => {
+      const people = [{ who: 'jane', contributions: ['code', 'doc'] }];
 
-    expect(prBodyMessage).toEqual(message.concat('\n\n[skip ci]'));
-  });
-});
+      expect(generateContributorsTitle(people)).toEqual(
+        'add jane as a contributor for code, and doc',
+      );
+    });
 
-describe('generatePrTitle', () => {
-  const message = 'add tenshiAMD as a contributor';
+    test('lists names only - with 2 people', () => {
+      const people = [
+        { who: 'jane', contributions: ['code'] },
+        { who: 'sam', contributions: ['doc'] },
+      ];
 
-  test('returns valid message - with 1 contribution type/s', async () => {
-    let contributions = ['code'];
-    let validText = generatePrTitle(message, contributions);
+      expect(generateContributorsTitle(people)).toEqual('add jane and sam as contributors');
+    });
 
-    expect(validText).toEqual('add tenshiAMD as a contributor for code');
-  });
+    test('shortens the names - with 4 or more people', () => {
+      const people = ['jane', 'sam', 'lu', 'kai'].map((who) => ({
+        who,
+        contributions: ['code'],
+      }));
 
-  test('returns valid message - with 2 contribution type/s', async () => {
-    let contributions = ['code', 'bug'];
-    let validText = generatePrTitle(message, contributions);
-
-    expect(validText).toEqual('add tenshiAMD as a contributor for code, and bug');
-  });
-
-  test('returns valid message - with 3 contribution type/s', async () => {
-    let contributions = ['code', 'bug', 'design'];
-    let validText = generatePrTitle(message, contributions);
-
-    expect(validText).toEqual('add tenshiAMD as a contributor for code, bug, and design');
-  });
-
-  test('returns valid message - with nth contribution type/s', async () => {
-    let contributions = ['code', 'bug', 'a11y', 'design', 'review'];
-    let validText = generatePrTitle(message, contributions);
-
-    expect(validText).toEqual(
-      `add tenshiAMD as a contributor for code, bug, and ${contributions.length - 2} more`,
-    );
-  });
-});
-
-describe('generateValidProfileLink', () => {
-  const githubProfileUrl = 'https://github.com/tenshiAMD';
-
-  test('returns valid link - valid URL format having `https` protocol', async () => {
-    let url = 'https://tenshiamd.com';
-    let validUrl = generateValidProfileLink(url, githubProfileUrl);
-
-    expect(validUrl).toEqual(url);
+      expect(generateContributorsTitle(people)).toEqual(
+        'add jane, sam, and 2 more as contributors',
+      );
+    });
   });
 
-  test('returns valid link - valid URL format having `http` protocol', async () => {
-    let url = 'http://tenshiamd.com';
-    let validUrl = generateValidProfileLink(url, githubProfileUrl);
+  describe('generateContributorsLines', () => {
+    test('returns one line - with 1 person', () => {
+      const people = [{ who: 'jane', contributions: ['code', 'doc'] }];
 
-    expect(validUrl).toEqual(url);
+      expect(generateContributorsLines(people)).toEqual(
+        'Adds @jane as a contributor for code, doc.',
+      );
+    });
+
+    test('returns one line per person - with 2 people', () => {
+      const people = [
+        { who: 'jane', contributions: ['code'] },
+        { who: 'sam', contributions: ['doc'] },
+      ];
+
+      expect(generateContributorsLines(people)).toEqual(
+        'Adds @jane as a contributor for code.\nAdds @sam as a contributor for doc.',
+      );
+    });
   });
 
-  test('returns valid link - valid URL format with `null` githubProfileUrl', async () => {
-    let url = 'https://tenshiamd.com';
-    let validUrl = generateValidProfileLink(url, null);
+  describe('generatePrBody', () => {
+    const message = 'This is a test';
 
-    expect(validUrl).toEqual(url);
+    test('returns message without skip ci', async () => {
+      const prBodyMessage = generatePrBody(message, false);
+
+      expect(prBodyMessage).toEqual(message);
+    });
+
+    test('returns message with skip ci', async () => {
+      const prBodyMessage = generatePrBody(message, true);
+
+      expect(prBodyMessage).toEqual(message.concat('\n\n[skip ci]'));
+    });
   });
 
-  test('returns valid link - valid URL format with `http` in between', async () => {
-    let url = 'tenshhttpiamd.com';
-    let validUrl = generateValidProfileLink(url, githubProfileUrl);
+  describe('generatePrTitle', () => {
+    const message = 'add tenshiAMD as a contributor';
 
-    expect(validUrl).toEqual(`http://${url}`);
+    test('returns valid message - with 1 contribution type/s', async () => {
+      let contributions = ['code'];
+      let validText = generatePrTitle(message, contributions);
+
+      expect(validText).toEqual('add tenshiAMD as a contributor for code');
+    });
+
+    test('returns valid message - with 2 contribution type/s', async () => {
+      let contributions = ['code', 'bug'];
+      let validText = generatePrTitle(message, contributions);
+
+      expect(validText).toEqual('add tenshiAMD as a contributor for code, and bug');
+    });
+
+    test('returns valid message - with 3 contribution type/s', async () => {
+      let contributions = ['code', 'bug', 'design'];
+      let validText = generatePrTitle(message, contributions);
+
+      expect(validText).toEqual('add tenshiAMD as a contributor for code, bug, and design');
+    });
+
+    test('returns valid message - with nth contribution type/s', async () => {
+      let contributions = ['code', 'bug', 'a11y', 'design', 'review'];
+      let validText = generatePrTitle(message, contributions);
+
+      expect(validText).toEqual(
+        `add tenshiAMD as a contributor for code, bug, and ${contributions.length - 2} more`,
+      );
+    });
   });
 
-  test('returns valid link - valid URL format with `https` in between', async () => {
-    let url = 'tenshhttpsiamd.com';
-    let validUrl = generateValidProfileLink(url, githubProfileUrl);
+  describe('generateValidProfileLink', () => {
+    const githubProfileUrl = 'https://github.com/tenshiAMD';
 
-    expect(validUrl).toEqual(`http://${url}`);
-  });
+    test('returns valid link - valid URL format having `https` protocol', async () => {
+      let url = 'https://tenshiamd.com';
+      let validUrl = generateValidProfileLink(url, githubProfileUrl);
 
-  test('returns valid link - no protocol', async () => {
-    let url = 'tenshiamd.com';
-    let validUrl = generateValidProfileLink(url, githubProfileUrl);
+      expect(validUrl).toEqual(url);
+    });
 
-    expect(validUrl).toEqual(`http://${url}`);
-  });
+    test('returns valid link - valid URL format having `http` protocol', async () => {
+      let url = 'http://tenshiamd.com';
+      let validUrl = generateValidProfileLink(url, githubProfileUrl);
 
-  test('returns valid link - no protocol and starting with `http`', async () => {
-    let url = 'httptenshiamd.com';
-    let validUrl = generateValidProfileLink(url, githubProfileUrl);
+      expect(validUrl).toEqual(url);
+    });
 
-    expect(validUrl).toEqual(`http://${url}`);
-  });
+    test('returns valid link - valid URL format with `null` githubProfileUrl', async () => {
+      let url = 'https://tenshiamd.com';
+      let validUrl = generateValidProfileLink(url, null);
 
-  test('returns valid link - no protocol and starting with `https`', async () => {
-    let url = 'httpstenshiamd.com';
-    let validUrl = generateValidProfileLink(url, githubProfileUrl);
+      expect(validUrl).toEqual(url);
+    });
 
-    expect(validUrl).toEqual(`http://${url}`);
-  });
+    test('returns valid link - valid URL format with `http` in between', async () => {
+      let url = 'tenshhttpiamd.com';
+      let validUrl = generateValidProfileLink(url, githubProfileUrl);
 
-  test('returns valid link - incomplete URL format', async () => {
-    let url = 'contributor';
-    let validUrl = generateValidProfileLink(url, githubProfileUrl);
+      expect(validUrl).toEqual(`http://${url}`);
+    });
 
-    expect(validUrl).toEqual(githubProfileUrl);
-  });
+    test('returns valid link - valid URL format with `https` in between', async () => {
+      let url = 'tenshhttpsiamd.com';
+      let validUrl = generateValidProfileLink(url, githubProfileUrl);
 
-  test('returns valid link - incomplete URL format with `null` githubProfileUrl', async () => {
-    let url = 'contributor';
-    let validUrl = generateValidProfileLink(url, null);
+      expect(validUrl).toEqual(`http://${url}`);
+    });
 
-    expect(validUrl).toEqual('');
+    test('returns valid link - no protocol', async () => {
+      let url = 'tenshiamd.com';
+      let validUrl = generateValidProfileLink(url, githubProfileUrl);
+
+      expect(validUrl).toEqual(`http://${url}`);
+    });
+
+    test('returns valid link - no protocol and starting with `http`', async () => {
+      let url = 'httptenshiamd.com';
+      let validUrl = generateValidProfileLink(url, githubProfileUrl);
+
+      expect(validUrl).toEqual(`http://${url}`);
+    });
+
+    test('returns valid link - no protocol and starting with `https`', async () => {
+      let url = 'httpstenshiamd.com';
+      let validUrl = generateValidProfileLink(url, githubProfileUrl);
+
+      expect(validUrl).toEqual(`http://${url}`);
+    });
+
+    test('returns valid link - incomplete URL format', async () => {
+      let url = 'contributor';
+      let validUrl = generateValidProfileLink(url, githubProfileUrl);
+
+      expect(validUrl).toEqual(githubProfileUrl);
+    });
+
+    test('returns valid link - incomplete URL format with `null` githubProfileUrl', async () => {
+      let url = 'contributor';
+      let validUrl = generateValidProfileLink(url, null);
+
+      expect(validUrl).toEqual('');
+    });
   });
 });
