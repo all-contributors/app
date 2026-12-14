@@ -1,7 +1,7 @@
 {
-  "ref": "refs/heads/master",
+  "ref": "refs/heads/main",
   "node_id": "MDM6UmVmcmVmcy9oZWFkcy9mZWF0dXJlQQ==",
-  "url": "https://api.github.com/repos/all-contributors/all-contributors-bot/git/refs/heads/master",
+  "url": "https://api.github.com/repos/all-contributors/all-contributors-bot/git/refs/heads/main",
   "object": {
     "type": "commit",
     "sha": "aa218f56b14c9653891f9e74264a383fa43fefbd",
