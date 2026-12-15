@@ -548,6 +548,59 @@ describe('issue_comment event', () => {
     nock.cleanAll();
   });
 
+  test('PR body lists only new types when the contributor already has a requested one', async () => {
+    // jakebolam already has `code` in the fixture config, so only `review` is new
+    const payload = structuredClone(issueCommentCreatedPayload);
+    payload.comment.body = '@all-contributors please add jakebolam for code and review';
+
+    let pullRequest;
+    const mock = nock('https://api.github.com')
+      .get(
+        `/repos/all-contributors/all-contributors-bot/git/ref/heads%2Fall-contributors%2Fadd-jakebolam`,
+      )
+      .reply(404)
+
+      .get('/repos/all-contributors/all-contributors-bot/contents/.all-contributorsrc?ref=master')
+      .reply(200, reposGetContentsAllContributorsRCdata)
+
+      .get('/users/jakebolam')
+      .reply(200, usersGetByUsernameJakeBolamdata)
+
+      .get('/repos/all-contributors/all-contributors-bot/contents/README.md?ref=master')
+      .reply(200, reposGetContentsREADMEMDdata)
+
+      .get(`/repos/all-contributors/all-contributors-bot/git/ref/heads%2Fmaster`)
+      .reply(200, gitGetRefdata)
+
+      .post(`/repos/all-contributors/all-contributors-bot/git/refs`)
+      .reply(201, gitCreateRefdata)
+
+      .put(`/repos/all-contributors/all-contributors-bot/contents/.all-contributorsrc`)
+      .reply(200, reposUpdateFiledata)
+
+      .put(`/repos/all-contributors/all-contributors-bot/contents/README.md`)
+      .reply(200, reposUpdateFiledata)
+
+      // Default branch config, read to build the PR title
+      .get('/repos/all-contributors/all-contributors-bot/contents/.all-contributorsrc?ref=master')
+      .reply(200, reposGetContentsAllContributorsRCdata)
+
+      .post(`/repos/all-contributors/all-contributors-bot/pulls`)
+      .reply(201, async (request) => {
+        pullRequest = await request.json();
+        return pullsCreatedata;
+      })
+
+      .post('/repos/all-contributors/all-contributors-bot/issues/1/comments')
+      .reply(200);
+
+    await probot.receive({ name: 'issue_comment', id: '1', payload });
+
+    expect(mock.activeMocks()).toStrictEqual([]);
+    expect(pullRequest.title).toContain('add jakebolam as a contributor for review');
+    expect(pullRequest.body).toContain('- @jakebolam for review (');
+  });
+
   test('Fail path, add existing contributor with already exist contribution type', async () => {
     const mock = nock('https://api.github.com')
       .get(

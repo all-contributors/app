@@ -466,7 +466,7 @@ exports[`issue_comment event > Happy path, add correct new contributor > request
   "base": "master",
   "body": "This pull request was opened by the [all-contributors bot](https://allcontributors.org/docs/en/bot/usage) to add people to your contributors list. It adds:
 
-- @jakebolam for code, doc, infra ([requested by @jakebolam](https://github.com/all-contributors/all-contributors-bot/pull/1#issuecomment-453012966))",
+- @jakebolam for doc ([requested by @jakebolam](https://github.com/all-contributors/all-contributors-bot/pull/1#issuecomment-453012966))",
   "head": "all-contributors/add-jakebolam",
   "maintainer_can_modify": true,
   "title": "docs: add jakebolam as a contributor for doc",
@@ -562,7 +562,7 @@ exports[`issue_comment event > Happy path, add correct new contributor, but bran
   "base": "master",
   "body": "This pull request was opened by the [all-contributors bot](https://allcontributors.org/docs/en/bot/usage) to add people to your contributors list. It adds:
 
-- @jakebolam for code, doc, infra ([requested by @jakebolam](https://github.com/all-contributors/all-contributors-bot/pull/1#issuecomment-453012966))",
+- @jakebolam for doc ([requested by @jakebolam](https://github.com/all-contributors/all-contributors-bot/pull/1#issuecomment-453012966))",
   "head": "all-contributors/add-jakebolam",
   "maintainer_can_modify": true,
   "title": "docs: add jakebolam as a contributor for doc",
@@ -651,7 +651,7 @@ exports[`issue_comment event > Happy path, add correct new contributor, but bran
   "base": "master",
   "body": "This pull request was opened by the [all-contributors bot](https://allcontributors.org/docs/en/bot/usage) to add people to your contributors list. It adds:
 
-- @jakebolam for code, doc, infra ([requested by @jakebolam](https://github.com/all-contributors/all-contributors-bot/pull/1#issuecomment-453012966))",
+- @jakebolam for doc ([requested by @jakebolam](https://github.com/all-contributors/all-contributors-bot/pull/1#issuecomment-453012966))",
   "head": "all-contributors/add-jakebolam",
   "maintainer_can_modify": true,
   "title": "docs: add jakebolam as a contributor for doc",
@@ -663,7 +663,7 @@ exports[`issue_comment event > Happy path, add correct new contributor, but bran
   "body": "This pull request was opened by the all-contributors bot. It adds:
 
 - @jakebolam for code ([requested by @jakebolam](https://github.com/all-contributors/all-contributors-bot/pull/1#issuecomment-1))
-- @jakebolam for code, doc, infra ([requested by @jakebolam](https://github.com/all-contributors/all-contributors-bot/pull/1#issuecomment-453012966))",
+- @jakebolam for doc ([requested by @jakebolam](https://github.com/all-contributors/all-contributors-bot/pull/1#issuecomment-453012966))",
   "title": "docs: add jakebolam as a contributor for doc",
 }
 `;
@@ -1071,7 +1071,7 @@ exports[`issue_comment event > User has no name and blog > request body 4`] = `
   "base": "master",
   "body": "This pull request was opened by the [all-contributors bot](https://allcontributors.org/docs/en/bot/usage) to add people to your contributors list. It adds:
 
-- @jakebolam for code, doc, infra ([requested by @jakebolam](https://github.com/all-contributors/all-contributors-bot/pull/1#issuecomment-453012966))",
+- @jakebolam for doc ([requested by @jakebolam](https://github.com/all-contributors/all-contributors-bot/pull/1#issuecomment-453012966))",
   "head": "all-contributors/add-jakebolam",
   "maintainer_can_modify": true,
   "title": "docs: add jakebolam as a contributor for doc",
@@ -1188,7 +1188,7 @@ exports[`issue_comment event > skipCi=false > request body 4`] = `
   "base": "master",
   "body": "This pull request was opened by the [all-contributors bot](https://allcontributors.org/docs/en/bot/usage) to add people to your contributors list. It adds:
 
-- @jakebolam for code, doc, infra ([requested by @jakebolam](https://github.com/all-contributors/all-contributors-bot/pull/1#issuecomment-453012966))",
+- @jakebolam for doc ([requested by @jakebolam](https://github.com/all-contributors/all-contributors-bot/pull/1#issuecomment-453012966))",
   "head": "all-contributors/add-jakebolam",
   "maintainer_can_modify": true,
   "title": "docs: add jakebolam as a contributor for doc",
