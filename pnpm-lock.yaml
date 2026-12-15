@@ -217,8 +217,8 @@ importers:
         specifier: 10.17.0
         version: 10.17.0(jiti@2.7.0)(supports-color@7.2.0)
       eslint-plugin-import-x:
-        specifier: 4.20.0
-        version: 4.20.0(@typescript-eslint/utils@8.72.2(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(typescript@6.0.3))(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)
+        specifier: 4.20.1
+        version: 4.20.1(@typescript-eslint/utils@8.72.2(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(typescript@6.0.3))(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)
       eslint-plugin-jsonc:
         specifier: 3.4.2
         version: 3.4.2(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))
@@ -1607,8 +1607,8 @@ packages:
       '@eslint/json':
         optional: true
 
-  eslint-plugin-import-x@4.20.0:
-    resolution: {integrity: sha512-wTzblHd5CxJMHVeVixJPw6RcKdnadqcr2Wmb8HRCZ+uMsQochCBKSV30FnvfkaXjBipFzTHTB11nUvdvDdAIVA==}
+  eslint-plugin-import-x@4.20.1:
+    resolution: {integrity: sha512-IcZuM1yJuLoZKuzc8n01LYq3OypwoH3A1n/99GWTkNFLXPrI9m2tRo25cphslqsZS1E2+UEIuRdbn0PIP2l/lQ==}
     engines: {node: ^18.18.0 || ^20.9.0 || >=21.1.0}
     peerDependencies:
       '@typescript-eslint/parser': '*'
@@ -3735,9 +3735,8 @@ snapshots:
       esquery: 1.7.0
       jsonc-eslint-parser: 3.3.0
 
-  eslint-plugin-import-x@4.20.0(@typescript-eslint/utils@8.72.2(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(typescript@6.0.3))(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0):
+  eslint-plugin-import-x@4.20.1(@typescript-eslint/utils@8.72.2(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(typescript@6.0.3))(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0):
     dependencies:
-      '@typescript-eslint/types': 8.72.2
       cjs-module-lexer: 2.3.0
       comment-parser: 1.4.9
       debug: 4.4.3(supports-color@7.2.0)
@@ -3745,7 +3744,7 @@ snapshots:
       eslint: 10.17.0(jiti@2.7.0)(supports-color@7.2.0)
       eslint-import-context: 0.1.9(unrs-resolver@1.13.0)
       is-glob: 4.0.3
-      minimatch: 11.0.8
+      minimatch: 10.2.6
       semver: 7.8.6
       stable-hash-x: 0.2.0
       unrs-resolver: 1.13.0
