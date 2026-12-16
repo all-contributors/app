@@ -64,4 +64,40 @@ describe('Config', () => {
 
     expect(config.options.contributors).toStrictEqual([]);
   });
+
+  test('getRaw formats short primitive arrays on one line (Prettier-compatible)', async () => {
+    const config = new Config(null, {
+      files: ['README.md'],
+      contributors: [
+        {
+          login: 'alice',
+          name: 'Alice',
+          contributions: ['code', 'doc'],
+        },
+        {
+          login: 'bob',
+          name: 'Bob',
+          contributions: [
+            'audio',
+            'a11y',
+            'bug',
+            'blog',
+            'business',
+            'code',
+            'content',
+            'data',
+            'design',
+          ],
+        },
+      ],
+    });
+    config.get();
+    const raw = config.getRaw();
+
+    expect(raw).toContain('  "files": ["README.md"],');
+    expect(raw).toContain('      "contributions": ["code", "doc"]');
+    expect(raw).toContain('      "contributions": [\n        "audio",');
+    expect(raw.endsWith('\n')).toBe(true);
+    expect(JSON.parse(raw)).toStrictEqual(config.options);
+  });
 });
