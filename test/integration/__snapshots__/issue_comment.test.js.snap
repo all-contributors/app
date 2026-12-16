@@ -345,6 +345,27 @@ exports[`issue_comment event > Fail path, add existing contributor with already 
 }
 `;
 
+exports[`issue_comment event > Fail path, empty repository (no commits) > logs 1`] = `
+[
+  {
+    "error": "EmptyRepositoryError",
+    "id": "1",
+    "isKnownError": true,
+    "level": 30,
+    "msg": "⚠️ You need at least a README.md file committed to: (all-contributors/all-contributors-bot) for me to be able to add contributors. Please commit a README.md file and try again.",
+    "name": "event",
+  },
+]
+`;
+
+exports[`issue_comment event > Fail path, empty repository (no commits) > request body 1`] = `
+{
+  "body": "@jakebolam 
+
+⚠️ You need at least a README.md file committed to: (all-contributors/all-contributors-bot) for me to be able to add contributors. Please commit a README.md file and try again.",
+}
+`;
+
 exports[`issue_comment event > Fail path, no readme file (configuration error) > logs 1`] = `
 [
   {
