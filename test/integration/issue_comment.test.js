@@ -67,16 +67,16 @@ describe('issue_comment event', () => {
       )
       .reply(404)
 
-      .get('/repos/all-contributors/all-contributors-bot/contents/.all-contributorsrc?ref=master')
+      .get('/repos/all-contributors/all-contributors-bot/contents/.all-contributorsrc?ref=main')
       .reply(200, reposGetContentsAllContributorsRCdata)
 
       .get('/users/jakebolam')
       .reply(200, usersGetByUsernameJakeBolamdata)
 
-      .get('/repos/all-contributors/all-contributors-bot/contents/README.md?ref=master')
+      .get('/repos/all-contributors/all-contributors-bot/contents/README.md?ref=main')
       .reply(200, reposGetContentsREADMEMDdata)
 
-      .get(`/repos/all-contributors/all-contributors-bot/git/ref/heads%2Fmaster`)
+      .get(`/repos/all-contributors/all-contributors-bot/git/ref/heads%2Fmain`)
       .reply(200, gitGetRefdata)
 
       .post(`/repos/all-contributors/all-contributors-bot/git/refs`)
@@ -98,7 +98,7 @@ describe('issue_comment event', () => {
       })
 
       // Default branch config, read to build the PR title
-      .get('/repos/all-contributors/all-contributors-bot/contents/.all-contributorsrc?ref=master')
+      .get('/repos/all-contributors/all-contributors-bot/contents/.all-contributorsrc?ref=main')
       .reply(200, reposGetContentsAllContributorsRCdata)
 
       .post(`/repos/all-contributors/all-contributors-bot/pulls`)
@@ -129,16 +129,16 @@ describe('issue_comment event', () => {
       )
       .reply(404)
 
-      .get('/repos/all-contributors/all-contributors-bot/contents/.all-contributorsrc?ref=master')
+      .get('/repos/all-contributors/all-contributors-bot/contents/.all-contributorsrc?ref=main')
       .reply(404)
 
       .get('/users/jakebolam')
       .reply(200, usersGetByUsernameJakeBolamdata)
 
-      .get('/repos/all-contributors/all-contributors-bot/contents/README.md?ref=master')
+      .get('/repos/all-contributors/all-contributors-bot/contents/README.md?ref=main')
       .reply(200, reposGetContentsREADMEMDdata)
 
-      .get(`/repos/all-contributors/all-contributors-bot/git/ref/heads%2Fmaster`)
+      .get(`/repos/all-contributors/all-contributors-bot/git/ref/heads%2Fmain`)
       .reply(200, gitGetRefdata)
 
       .post(`/repos/all-contributors/all-contributors-bot/git/refs`)
@@ -160,7 +160,7 @@ describe('issue_comment event', () => {
       })
 
       // Default branch config, read to build the PR title
-      .get('/repos/all-contributors/all-contributors-bot/contents/.all-contributorsrc?ref=master')
+      .get('/repos/all-contributors/all-contributors-bot/contents/.all-contributorsrc?ref=main')
       .reply(404)
 
       .post(`/repos/all-contributors/all-contributors-bot/pulls`)
@@ -191,13 +191,13 @@ describe('issue_comment event', () => {
       )
       .reply(404)
 
-      .get('/repos/all-contributors/all-contributors-bot/contents/.all-contributorsrc?ref=master')
+      .get('/repos/all-contributors/all-contributors-bot/contents/.all-contributorsrc?ref=main')
       .reply(200, reposGetContentsAllContributorsRCdata)
 
       .get('/users/jakebolam')
       .reply(200, usersGetByUsernameJakeBolamdata)
 
-      .get('/repos/all-contributors/all-contributors-bot/contents/README.md?ref=master')
+      .get('/repos/all-contributors/all-contributors-bot/contents/README.md?ref=main')
       .reply(404)
 
       .post('/repos/all-contributors/all-contributors-bot/issues/1/comments')
@@ -222,7 +222,7 @@ describe('issue_comment event', () => {
       )
       .reply(404)
 
-      .get('/repos/all-contributors/all-contributors-bot/contents/.all-contributorsrc?ref=master')
+      .get('/repos/all-contributors/all-contributors-bot/contents/.all-contributorsrc?ref=main')
       .reply(200, reposGetContentsAllContributorsRCdata)
       .get('/users/jakebolam')
       .reply(404)
@@ -266,7 +266,7 @@ describe('issue_comment event', () => {
       )
       .reply(404)
 
-      .get('/repos/all-contributors/all-contributors-bot/contents/.all-contributorsrc?ref=master')
+      .get('/repos/all-contributors/all-contributors-bot/contents/.all-contributorsrc?ref=main')
       .reply(500)
 
       .post('/repos/all-contributors/all-contributors-bot/issues/1/comments')
@@ -319,17 +319,17 @@ describe('issue_comment event', () => {
       .reply(204)
 
       // then everything is read from the default branch
-      .get('/repos/all-contributors/all-contributors-bot/contents/.all-contributorsrc?ref=master')
+      .get('/repos/all-contributors/all-contributors-bot/contents/.all-contributorsrc?ref=main')
       .reply(200, reposGetContentsAllContributorsRCdata)
 
       .get('/users/jakebolam')
       .reply(200, usersGetByUsernameJakeBolamdata)
 
-      .get('/repos/all-contributors/all-contributors-bot/contents/README.md?ref=master')
+      .get('/repos/all-contributors/all-contributors-bot/contents/README.md?ref=main')
       .reply(200, reposGetContentsREADMEMDdata)
 
       // and the branch is recreated from the default branch
-      .get(`/repos/all-contributors/all-contributors-bot/git/ref/heads%2Fmaster`)
+      .get(`/repos/all-contributors/all-contributors-bot/git/ref/heads%2Fmain`)
       .reply(200, gitGetRefdata)
 
       .post(`/repos/all-contributors/all-contributors-bot/git/refs`)
@@ -351,7 +351,7 @@ describe('issue_comment event', () => {
       })
 
       // Default branch config, read to build the PR title
-      .get('/repos/all-contributors/all-contributors-bot/contents/.all-contributorsrc?ref=master')
+      .get('/repos/all-contributors/all-contributors-bot/contents/.all-contributorsrc?ref=main')
       .reply(200, reposGetContentsAllContributorsRCdata)
 
       .post(`/repos/all-contributors/all-contributors-bot/pulls`)
@@ -421,7 +421,7 @@ describe('issue_comment event', () => {
       })
 
       // Default branch config, read to build the PR title
-      .get('/repos/all-contributors/all-contributors-bot/contents/.all-contributorsrc?ref=master')
+      .get('/repos/all-contributors/all-contributors-bot/contents/.all-contributorsrc?ref=main')
       .reply(200, reposGetContentsAllContributorsRCdata)
 
       .post(`/repos/all-contributors/all-contributors-bot/pulls`)
@@ -513,7 +513,7 @@ describe('issue_comment event', () => {
       })
 
       // Default branch config, read to build the PR title
-      .get('/repos/all-contributors/all-contributors-bot/contents/.all-contributorsrc?ref=master')
+      .get('/repos/all-contributors/all-contributors-bot/contents/.all-contributorsrc?ref=main')
       .reply(200, reposGetContentsDefaultBranchRCdata)
 
       .post(`/repos/all-contributors/all-contributors-bot/pulls`)
@@ -560,16 +560,16 @@ describe('issue_comment event', () => {
       )
       .reply(404)
 
-      .get('/repos/all-contributors/all-contributors-bot/contents/.all-contributorsrc?ref=master')
+      .get('/repos/all-contributors/all-contributors-bot/contents/.all-contributorsrc?ref=main')
       .reply(200, reposGetContentsAllContributorsRCdata)
 
       .get('/users/jakebolam')
       .reply(200, usersGetByUsernameJakeBolamdata)
 
-      .get('/repos/all-contributors/all-contributors-bot/contents/README.md?ref=master')
+      .get('/repos/all-contributors/all-contributors-bot/contents/README.md?ref=main')
       .reply(200, reposGetContentsREADMEMDdata)
 
-      .get(`/repos/all-contributors/all-contributors-bot/git/ref/heads%2Fmaster`)
+      .get(`/repos/all-contributors/all-contributors-bot/git/ref/heads%2Fmain`)
       .reply(200, gitGetRefdata)
 
       .post(`/repos/all-contributors/all-contributors-bot/git/refs`)
@@ -582,7 +582,7 @@ describe('issue_comment event', () => {
       .reply(200, reposUpdateFiledata)
 
       // Default branch config, read to build the PR title
-      .get('/repos/all-contributors/all-contributors-bot/contents/.all-contributorsrc?ref=master')
+      .get('/repos/all-contributors/all-contributors-bot/contents/.all-contributorsrc?ref=main')
       .reply(200, reposGetContentsAllContributorsRCdata)
 
       .post(`/repos/all-contributors/all-contributors-bot/pulls`)
@@ -608,7 +608,7 @@ describe('issue_comment event', () => {
       )
       .reply(404)
 
-      .get('/repos/all-contributors/all-contributors-bot/contents/.all-contributorsrc?ref=master')
+      .get('/repos/all-contributors/all-contributors-bot/contents/.all-contributorsrc?ref=main')
       .reply(200, reposGetContentsAllContributorsRCdata)
 
       .get('/users/jakebolam')
@@ -639,7 +639,7 @@ describe('issue_comment event', () => {
       .get('/users/jakebolam')
       .reply(200, usersGetByUsernameJakeBolamdata)
 
-      .get('/repos/all-contributors/all-contributors-bot/contents/.all-contributorsrc?ref=master')
+      .get('/repos/all-contributors/all-contributors-bot/contents/.all-contributorsrc?ref=main')
       .reply(200, reposGetContentsAllContributorsRCdata26files)
 
       .post('/repos/all-contributors/all-contributors-bot/issues/1/comments')
@@ -664,7 +664,7 @@ describe('issue_comment event', () => {
       )
       .reply(404)
 
-      .get('/repos/all-contributors/all-contributors-bot/contents/.all-contributorsrc?ref=master')
+      .get('/repos/all-contributors/all-contributors-bot/contents/.all-contributorsrc?ref=main')
       .reply(200, reposGetContentsAllContributorsRCdataInvalidSyntax)
 
       .post('/repos/all-contributors/all-contributors-bot/issues/1/comments')
@@ -689,16 +689,16 @@ describe('issue_comment event', () => {
       )
       .reply(404)
 
-      .get('/repos/all-contributors/all-contributors-bot/contents/.all-contributorsrc?ref=master')
+      .get('/repos/all-contributors/all-contributors-bot/contents/.all-contributorsrc?ref=main')
       .reply(200, reposGetContentsAllContributorsRCdata)
 
       .get('/users/jakebolam')
       .reply(200, usersGetByUsernameNoBlogAndNameData)
 
-      .get('/repos/all-contributors/all-contributors-bot/contents/README.md?ref=master')
+      .get('/repos/all-contributors/all-contributors-bot/contents/README.md?ref=main')
       .reply(200, reposGetContentsREADMEMDdata)
 
-      .get(`/repos/all-contributors/all-contributors-bot/git/ref/heads%2Fmaster`)
+      .get(`/repos/all-contributors/all-contributors-bot/git/ref/heads%2Fmain`)
       .reply(200, gitGetRefdata)
 
       .post(`/repos/all-contributors/all-contributors-bot/git/refs`)
@@ -720,7 +720,7 @@ describe('issue_comment event', () => {
       })
 
       // Default branch config, read to build the PR title
-      .get('/repos/all-contributors/all-contributors-bot/contents/.all-contributorsrc?ref=master')
+      .get('/repos/all-contributors/all-contributors-bot/contents/.all-contributorsrc?ref=main')
       .reply(200, reposGetContentsAllContributorsRCdata)
 
       .post(`/repos/all-contributors/all-contributors-bot/pulls`)
@@ -751,16 +751,16 @@ describe('issue_comment event', () => {
       )
       .reply(404)
 
-      .get('/repos/all-contributors/all-contributors-bot/contents/.all-contributorsrc?ref=master')
+      .get('/repos/all-contributors/all-contributors-bot/contents/.all-contributorsrc?ref=main')
       .reply(200, reposGetContentsAllContributorsRCdataSkipCiFalse)
 
       .get('/users/jakebolam')
       .reply(200, usersGetByUsernameJakeBolamdata)
 
-      .get('/repos/all-contributors/all-contributors-bot/contents/README.md?ref=master')
+      .get('/repos/all-contributors/all-contributors-bot/contents/README.md?ref=main')
       .reply(200, reposGetContentsREADMEMDdata)
 
-      .get(`/repos/all-contributors/all-contributors-bot/git/ref/heads%2Fmaster`)
+      .get(`/repos/all-contributors/all-contributors-bot/git/ref/heads%2Fmain`)
       .reply(200, gitGetRefdata)
 
       .post(`/repos/all-contributors/all-contributors-bot/git/refs`)
@@ -782,7 +782,7 @@ describe('issue_comment event', () => {
       })
 
       // Default branch config, read to build the PR title
-      .get('/repos/all-contributors/all-contributors-bot/contents/.all-contributorsrc?ref=master')
+      .get('/repos/all-contributors/all-contributors-bot/contents/.all-contributorsrc?ref=main')
       .reply(200, reposGetContentsAllContributorsRCdataSkipCiFalse)
 
       .post(`/repos/all-contributors/all-contributors-bot/pulls`)
@@ -847,7 +847,7 @@ describe('issue_comment event', () => {
       )
       .reply(404)
 
-      .get('/repos/all-contributors/all-contributors-bot/contents/.all-contributorsrc?ref=master')
+      .get('/repos/all-contributors/all-contributors-bot/contents/.all-contributorsrc?ref=main')
       .reply(200, reposGetContentsAllContributorsRCdata)
 
       .get('/users/tenshiamd')
@@ -856,10 +856,10 @@ describe('issue_comment event', () => {
       .get('/users/gr2m')
       .reply(200, usersGetByUsernameGr2mData)
 
-      .get('/repos/all-contributors/all-contributors-bot/contents/README.md?ref=master')
+      .get('/repos/all-contributors/all-contributors-bot/contents/README.md?ref=main')
       .reply(200, reposGetContentsREADMEMDdata)
 
-      .get(`/repos/all-contributors/all-contributors-bot/git/ref/heads%2Fmaster`)
+      .get(`/repos/all-contributors/all-contributors-bot/git/ref/heads%2Fmain`)
       .reply(200, gitGetRefdata)
 
       .post(`/repos/all-contributors/all-contributors-bot/git/refs`)
@@ -885,7 +885,7 @@ describe('issue_comment event', () => {
       })
 
       // Default branch config, read to build the PR title
-      .get('/repos/all-contributors/all-contributors-bot/contents/.all-contributorsrc?ref=master')
+      .get('/repos/all-contributors/all-contributors-bot/contents/.all-contributorsrc?ref=main')
       .reply(200, reposGetContentsAllContributorsRCdata)
 
       .post(`/repos/all-contributors/all-contributors-bot/pulls`)
@@ -921,7 +921,7 @@ describe('issue_comment event', () => {
       )
       .reply(404)
 
-      .get('/repos/all-contributors/all-contributors-bot/contents/.all-contributorsrc?ref=master')
+      .get('/repos/all-contributors/all-contributors-bot/contents/.all-contributorsrc?ref=main')
       .reply(200, reposGetContentsAllContributorsRCdata)
 
       .get('/users/jakebolam')
@@ -930,10 +930,10 @@ describe('issue_comment event', () => {
       .get('/users/gr2m')
       .reply(200, usersGetByUsernameGr2mData)
 
-      .get('/repos/all-contributors/all-contributors-bot/contents/README.md?ref=master')
+      .get('/repos/all-contributors/all-contributors-bot/contents/README.md?ref=main')
       .reply(200, reposGetContentsREADMEMDdata)
 
-      .get(`/repos/all-contributors/all-contributors-bot/git/ref/heads%2Fmaster`)
+      .get(`/repos/all-contributors/all-contributors-bot/git/ref/heads%2Fmain`)
       .reply(200, gitGetRefdata)
 
       .post(`/repos/all-contributors/all-contributors-bot/git/refs`)
@@ -951,7 +951,7 @@ describe('issue_comment event', () => {
       .reply(200, reposUpdateFiledata)
 
       // Default branch config, read to build the PR title
-      .get('/repos/all-contributors/all-contributors-bot/contents/.all-contributorsrc?ref=master')
+      .get('/repos/all-contributors/all-contributors-bot/contents/.all-contributorsrc?ref=main')
       .reply(200, reposGetContentsAllContributorsRCdata)
 
       .post(`/repos/all-contributors/all-contributors-bot/pulls`)
