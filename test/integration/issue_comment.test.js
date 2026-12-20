@@ -355,90 +355,7 @@ describe('issue_comment event', () => {
     expect(output).toMatchSnapshot('logs');
   });
 
-  test('Happy path, add correct new contributor, but branch exists', async () => {
-    const mock = nock('https://api.github.com')
-      .get('/repos/all-contributors/all-contributors-bot/pulls')
-      .query({ state: 'open', per_page: '100' })
-      .reply(200, [])
-
-      .get(
-        `/repos/all-contributors/all-contributors-bot/git/ref/heads%2Fall-contributors%2Fadd-contributors`,
-      )
-      .reply(200, gitGetRefdata)
-
-      // no open PR for the existing branch, so it is stale
-      .get('/repos/all-contributors/all-contributors-bot/pulls')
-      .query({
-        state: 'open',
-        head: 'all-contributors:all-contributors/add-contributors',
-      })
-      .reply(200, [])
-
-      // stale branch is deleted
-      .delete(
-        `/repos/all-contributors/all-contributors-bot/git/refs/heads%2Fall-contributors%2Fadd-contributors`,
-      )
-      .reply(204)
-
-      // then everything is read from the default branch
-      .get('/repos/all-contributors/all-contributors-bot/contents/.all-contributorsrc?ref=main')
-      .reply(200, reposGetContentsAllContributorsRCdata)
-
-      .get('/users/jakebolam')
-      .reply(200, usersGetByUsernameJakeBolamdata)
-
-      .get('/repos/all-contributors/all-contributors-bot/contents/README.md?ref=main')
-      .reply(200, reposGetContentsREADMEMDdata)
-
-      // and the branch is recreated from the default branch
-      .get(`/repos/all-contributors/all-contributors-bot/git/ref/heads%2Fmain`)
-      .reply(200, gitGetRefdata)
-
-      .post(`/repos/all-contributors/all-contributors-bot/git/refs`)
-      .reply(201, async (request) => {
-        expect(await request.json()).toMatchSnapshot('request body');
-        return gitCreateRefdata;
-      })
-
-      .put(`/repos/all-contributors/all-contributors-bot/contents/.all-contributorsrc`)
-      .reply(200, async (request) => {
-        expect(await request.json()).toMatchSnapshot('request body');
-        return reposUpdateFiledata;
-      })
-
-      .put(`/repos/all-contributors/all-contributors-bot/contents/README.md`)
-      .reply(200, async (request) => {
-        expect(await request.json()).toMatchSnapshot('request body');
-        return reposUpdateFiledata;
-      })
-
-      // Default branch config, read to build the PR title
-      .get('/repos/all-contributors/all-contributors-bot/contents/.all-contributorsrc?ref=main')
-      .reply(200, reposGetContentsAllContributorsRCdata)
-
-      .post(`/repos/all-contributors/all-contributors-bot/pulls`)
-      .reply(201, async (request) => {
-        expect(await request.json()).toMatchSnapshot('request body');
-        return pullsCreatedata;
-      })
-
-      .post('/repos/all-contributors/all-contributors-bot/issues/1/comments')
-      .reply(200, async (request) => {
-        expect(await request.json()).toMatchSnapshot('request body');
-      });
-
-    await probot.receive({
-      name: 'issue_comment',
-      id: '1',
-      payload: issueCommentCreatedPayload,
-    });
-
-    expect(mock.activeMocks()).toStrictEqual([]);
-    expect(output).toMatchSnapshot('logs');
-  });
-
-  test("Happy path, someone else's PR is open on the bot's branch, so the bot uses a numbered branch", async () => {
-    const takenBranch = 'all-contributors/add-contributors';
+  test('Happy path, the shared branch already exists, so the bot uses a numbered branch', async () => {
     const nextBranch = 'all-contributors/add-contributors-2';
 
     const mock = nock('https://api.github.com')
@@ -446,15 +363,11 @@ describe('issue_comment event', () => {
       .query({ state: 'open', per_page: '100' })
       .reply(200, [])
 
-      // The bot's branch name exists, with an open PR the bot didn't open
+      // The shared branch name exists: an old bot branch, or someone else's
       .get(
         `/repos/all-contributors/all-contributors-bot/git/ref/heads%2Fall-contributors%2Fadd-contributors`,
       )
       .reply(200, gitGetRefdata)
-
-      .get('/repos/all-contributors/all-contributors-bot/pulls')
-      .query({ state: 'open', head: `all-contributors:${takenBranch}` })
-      .reply(200, [{ number: 5, user: { login: 'jane' } }])
 
       // So it tries the next name, which is free
       .get(
@@ -496,7 +409,7 @@ describe('issue_comment event', () => {
       .get('/repos/all-contributors/all-contributors-bot/contents/.all-contributorsrc?ref=main')
       .reply(200, reposGetContentsAllContributorsRCdata)
 
-      // A new PR is opened from the numbered branch; jane's PR is left alone
+      // A new PR is opened from the numbered branch
       .post(`/repos/all-contributors/all-contributors-bot/pulls`)
       .reply(201, async (request) => {
         expect((await request.json()).head).toBe(nextBranch);
@@ -512,7 +425,7 @@ describe('issue_comment event', () => {
       payload: issueCommentCreatedPayload,
     });
 
-    // No DELETE or PATCH was mocked, so jane's branch and PR were not touched
+    // No DELETE or PATCH was mocked, so the existing branch was not touched
     expect(mock.activeMocks()).toStrictEqual([]);
   });
 
@@ -591,11 +504,6 @@ describe('issue_comment event', () => {
       content: Buffer.from(JSON.stringify(defaultBranchConfig, null, 2)).toString('base64'),
     };
 
-    const deleteScope = nock('https://api.github.com')
-      .delete(
-        '/repos/all-contributors/all-contributors-bot/git/refs/heads%2Fall-contributors%2Fadd-contributors',
-      )
-      .reply(204);
     const mock = nock('https://api.github.com')
       .get('/repos/all-contributors/all-contributors-bot/pulls')
       .query({ state: 'open', per_page: '100' })
@@ -660,7 +568,6 @@ describe('issue_comment event', () => {
       id: '1',
       payload: issueCommentCreatedSecondCommentPayload,
     });
-    expect(deleteScope.isDone()).toBe(false);
     expect(mock.activeMocks()).toStrictEqual([]);
     expect(output).toMatchSnapshot('logs');
     nock.cleanAll();
