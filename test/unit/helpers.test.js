@@ -7,6 +7,7 @@ import {
   generatePrBody,
   generatePrTitle,
   generateValidProfileLink,
+  getChangedContributors,
 } from '../../lib/modules/helpers.js';
 
 describe('helpers', () => {
@@ -33,7 +34,7 @@ describe('helpers', () => {
       const people = [{ who: 'jane', contributions: ['code', 'doc'] }];
 
       expect(generateContributorsTitle(people)).toEqual(
-        'add jane as a contributor for code, and doc',
+        'add jane as a contributor for code and doc',
       );
     });
 
@@ -59,22 +60,24 @@ describe('helpers', () => {
   });
 
   describe('generateContributorsLines', () => {
-    test('returns one line - with 1 person', () => {
+    const url = 'https://github.com/o/r/issues/1#issuecomment-1';
+
+    test('returns one list item - with 1 person', () => {
       const people = [{ who: 'jane', contributions: ['code', 'doc'] }];
 
-      expect(generateContributorsLines(people)).toEqual(
-        'Adds @jane as a contributor for code, doc.',
+      expect(generateContributorsLines(people, 'sam', url)).toEqual(
+        `- @jane for code, doc ([requested by @sam](${url}))`,
       );
     });
 
-    test('returns one line per person - with 2 people', () => {
+    test('returns one list item per person, same link - with 2 people', () => {
       const people = [
         { who: 'jane', contributions: ['code'] },
-        { who: 'sam', contributions: ['doc'] },
+        { who: 'lu', contributions: ['doc'] },
       ];
 
-      expect(generateContributorsLines(people)).toEqual(
-        'Adds @jane as a contributor for code.\nAdds @sam as a contributor for doc.',
+      expect(generateContributorsLines(people, 'sam', url)).toEqual(
+        `- @jane for code ([requested by @sam](${url}))\n- @lu for doc ([requested by @sam](${url}))`,
       );
     });
   });
@@ -109,7 +112,7 @@ describe('helpers', () => {
       let contributions = ['code', 'bug'];
       let validText = generatePrTitle(message, contributions);
 
-      expect(validText).toEqual('add tenshiAMD as a contributor for code, and bug');
+      expect(validText).toEqual('add tenshiAMD as a contributor for code and bug');
     });
 
     test('returns valid message - with 3 contribution type/s', async () => {
@@ -200,6 +203,48 @@ describe('helpers', () => {
       let validUrl = generateValidProfileLink(url, null);
 
       expect(validUrl).toEqual('');
+    });
+  });
+
+  describe('getChangedContributors', () => {
+    const baseContributors = [
+      { login: 'jane', contributions: ['code'] },
+      { login: 'kim', contributions: ['doc'] },
+    ];
+
+    test('returns only the new types - person on the default branch', () => {
+      const branchContributors = [{ login: 'jane', contributions: ['code', 'review'] }];
+
+      expect(getChangedContributors(branchContributors, baseContributors)).toEqual([
+        { who: 'jane', contributions: ['review'] },
+      ]);
+    });
+
+    test('returns every type - person new on the branch', () => {
+      const branchContributors = [{ login: 'sam', contributions: ['design', 'code'] }];
+
+      expect(getChangedContributors(branchContributors, baseContributors)).toEqual([
+        { who: 'sam', contributions: ['design', 'code'] },
+      ]);
+    });
+
+    test('skips people with no new types', () => {
+      const branchContributors = [{ login: 'kim', contributions: ['doc'] }];
+
+      expect(getChangedContributors(branchContributors, baseContributors)).toEqual([]);
+    });
+
+    test('returns everyone changed, in branch order - mixed list', () => {
+      const branchContributors = [
+        { login: 'jane', contributions: ['code', 'review'] },
+        { login: 'kim', contributions: ['doc'] },
+        { login: 'sam', contributions: ['design'] },
+      ];
+
+      expect(getChangedContributors(branchContributors, baseContributors)).toEqual([
+        { who: 'jane', contributions: ['review'] },
+        { who: 'sam', contributions: ['design'] },
+      ]);
     });
   });
 });
