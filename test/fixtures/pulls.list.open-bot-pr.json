@@ -1,0 +1,17 @@
+[
+  {
+    "number": 1,
+    "html_url": "https://github.com/all-contributors/all-contributors-bot/pull/1",
+    "body": "This pull request was opened by the all-contributors bot. It adds:\n\n- @jane for design ([requested by @jakebolam](https://github.com/all-contributors/all-contributors-bot/pull/1#issuecomment-1))",
+    "head": {
+      "ref": "all-contributors/add-jane",
+      "repo": {
+        "full_name": "all-contributors/all-contributors-bot"
+      }
+    },
+    "user": {
+      "login": "allcontributors[bot]",
+      "type": "Bot"
+    }
+  }
+]

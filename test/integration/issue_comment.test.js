@@ -18,9 +18,11 @@ import issueCommentCreatedPayload from '../fixtures/issue_comment.created.json';
 import issueCommentCreatedSecondCommentPayload from '../fixtures/issue_comment.created.second-comment.json';
 import issueCommentCreatedPayloadUnknownIntention from '../fixtures/issue_commented.created.unknown-intention.json';
 import pullsCreatedata from '../fixtures/pulls.create.json';
+import pullsListOpenBotPrData from '../fixtures/pulls.list.open-bot-pr.json';
 import reposGetContentsAllContributorsRCdata26files from '../fixtures/repos.getContents.all-contributorsrc-26-files.json';
 import reposGetContentsAllContributorsRCdataInvalidSyntax from '../fixtures/repos.getContents.all-contributorsrc-invalid-syntax.json';
 import reposGetContentsAllContributorsRCdataSkipCiFalse from '../fixtures/repos.getContents.all-contributorsrc-skip-ci-false.json';
+import reposGetContentsAllContributorsRCdataWithJane from '../fixtures/repos.getContents.all-contributorsrc-with-jane.json';
 import reposGetContentsAllContributorsRCdata from '../fixtures/repos.getContents.all-contributorsrc.json';
 import reposGetContentsREADMEMDdata from '../fixtures/repos.getContents.README.md.json';
 import reposUpdateFiledata from '../fixtures/repos.updateFile.json';
@@ -28,6 +30,16 @@ import usersGetByUsernameGr2mData from '../fixtures/users.getByUsername.gr2m.jso
 import usersGetByUsernameJakeBolamdata from '../fixtures/users.getByUsername.jakebolam.json';
 import usersGetByUsernameTenshiamdData from '../fixtures/users.getByUsername.tenshiamd.json';
 import usersGetByUsernameNoBlogAndNameData from '../fixtures/users.getByUsername.without-name-and-blog.json';
+
+/**
+ * Decode a base64 JSON file body, such as a fixture or a request to the contents API.
+ *
+ * @param {{ content: string }} file - An object whose content is base64-encoded JSON.
+ * @returns {object} The parsed JSON.
+ */
+function decodeContent(file) {
+  return JSON.parse(Buffer.from(file.content, 'base64').toString());
+}
 
 let output = [];
 const streamLogsToOutput = new Stream.Writable({ objectMode: true });
@@ -62,8 +74,12 @@ describe('issue_comment event', () => {
 
   test('Happy path, add correct new contributor', async () => {
     const mock = nock('https://api.github.com')
+      .get('/repos/all-contributors/all-contributors-bot/pulls')
+      .query({ state: 'open', per_page: '100' })
+      .reply(200, [])
+
       .get(
-        `/repos/all-contributors/all-contributors-bot/git/ref/heads%2Fall-contributors%2Fadd-jakebolam`,
+        `/repos/all-contributors/all-contributors-bot/git/ref/heads%2Fall-contributors%2Fadd-contributors`,
       )
       .reply(404)
 
@@ -124,8 +140,12 @@ describe('issue_comment event', () => {
 
   test('Happy path, add correct new contributor, no allcontributors file (repo needs init first)', async () => {
     const mock = nock('https://api.github.com')
+      .get('/repos/all-contributors/all-contributors-bot/pulls')
+      .query({ state: 'open', per_page: '100' })
+      .reply(200, [])
+
       .get(
-        `/repos/all-contributors/all-contributors-bot/git/ref/heads%2Fall-contributors%2Fadd-jakebolam`,
+        `/repos/all-contributors/all-contributors-bot/git/ref/heads%2Fall-contributors%2Fadd-contributors`,
       )
       .reply(404)
 
@@ -186,8 +206,12 @@ describe('issue_comment event', () => {
 
   test('Fail path, no readme file (configuration error)', async () => {
     const mock = nock('https://api.github.com')
+      .get('/repos/all-contributors/all-contributors-bot/pulls')
+      .query({ state: 'open', per_page: '100' })
+      .reply(200, [])
+
       .get(
-        `/repos/all-contributors/all-contributors-bot/git/ref/heads%2Fall-contributors%2Fadd-jakebolam`,
+        `/repos/all-contributors/all-contributors-bot/git/ref/heads%2Fall-contributors%2Fadd-contributors`,
       )
       .reply(404)
 
@@ -217,8 +241,12 @@ describe('issue_comment event', () => {
 
   test('Fail path, empty repository (no commits)', async () => {
     const mock = nock('https://api.github.com')
+      .get('/repos/all-contributors/all-contributors-bot/pulls')
+      .query({ state: 'open', per_page: '100' })
+      .reply(200, [])
+
       .get(
-        `/repos/all-contributors/all-contributors-bot/git/ref/heads%2Fall-contributors%2Fadd-jakebolam`,
+        `/repos/all-contributors/all-contributors-bot/git/ref/heads%2Fall-contributors%2Fadd-contributors`,
       )
       .reply(409, { message: 'Git Repository is empty.' })
 
@@ -239,8 +267,12 @@ describe('issue_comment event', () => {
 
   test('Fail path, no such user', async () => {
     const mock = nock('https://api.github.com')
+      .get('/repos/all-contributors/all-contributors-bot/pulls')
+      .query({ state: 'open', per_page: '100' })
+      .reply(200, [])
+
       .get(
-        `/repos/all-contributors/all-contributors-bot/git/ref/heads%2Fall-contributors%2Fadd-jakebolam`,
+        `/repos/all-contributors/all-contributors-bot/git/ref/heads%2Fall-contributors%2Fadd-contributors`,
       )
       .reply(404)
 
@@ -283,8 +315,12 @@ describe('issue_comment event', () => {
 
   test('Fail path, Unknown error (e.g. Network is dead, service down etc, our code is bad) crashes and sends error message', async () => {
     /*const mock =*/ nock('https://api.github.com')
+      .get('/repos/all-contributors/all-contributors-bot/pulls')
+      .query({ state: 'open', per_page: '100' })
+      .reply(200, [])
+
       .get(
-        `/repos/all-contributors/all-contributors-bot/git/ref/heads%2Fall-contributors%2Fadd-jakebolam`,
+        `/repos/all-contributors/all-contributors-bot/git/ref/heads%2Fall-contributors%2Fadd-contributors`,
       )
       .reply(404)
 
@@ -321,8 +357,12 @@ describe('issue_comment event', () => {
 
   test('Happy path, add correct new contributor, but branch exists', async () => {
     const mock = nock('https://api.github.com')
+      .get('/repos/all-contributors/all-contributors-bot/pulls')
+      .query({ state: 'open', per_page: '100' })
+      .reply(200, [])
+
       .get(
-        `/repos/all-contributors/all-contributors-bot/git/ref/heads%2Fall-contributors%2Fadd-jakebolam`,
+        `/repos/all-contributors/all-contributors-bot/git/ref/heads%2Fall-contributors%2Fadd-contributors`,
       )
       .reply(200, gitGetRefdata)
 
@@ -330,13 +370,13 @@ describe('issue_comment event', () => {
       .get('/repos/all-contributors/all-contributors-bot/pulls')
       .query({
         state: 'open',
-        head: 'all-contributors:all-contributors/add-jakebolam',
+        head: 'all-contributors:all-contributors/add-contributors',
       })
       .reply(200, [])
 
       // stale branch is deleted
       .delete(
-        `/repos/all-contributors/all-contributors-bot/git/refs/heads%2Fall-contributors%2Fadd-jakebolam`,
+        `/repos/all-contributors/all-contributors-bot/git/refs/heads%2Fall-contributors%2Fadd-contributors`,
       )
       .reply(204)
 
@@ -397,48 +437,58 @@ describe('issue_comment event', () => {
     expect(output).toMatchSnapshot('logs');
   });
 
-  test('Happy path, add correct new contributor, but branch exists and PR is open', async () => {
+  test("Happy path, someone else's PR is open on the bot's branch, so the bot uses a numbered branch", async () => {
+    const takenBranch = 'all-contributors/add-contributors';
+    const nextBranch = 'all-contributors/add-contributors-2';
+
     const mock = nock('https://api.github.com')
+      .get('/repos/all-contributors/all-contributors-bot/pulls')
+      .query({ state: 'open', per_page: '100' })
+      .reply(200, [])
+
+      // The bot's branch name exists, with an open PR the bot didn't open
       .get(
-        `/repos/all-contributors/all-contributors-bot/git/ref/heads%2Fall-contributors%2Fadd-jakebolam`,
+        `/repos/all-contributors/all-contributors-bot/git/ref/heads%2Fall-contributors%2Fadd-contributors`,
       )
       .reply(200, gitGetRefdata)
 
-      .get('/repos/all-contributors/all-contributors-bot/contents/.all-contributorsrc')
-      .query({ ref: 'all-contributors/add-jakebolam' })
+      .get('/repos/all-contributors/all-contributors-bot/pulls')
+      .query({ state: 'open', head: `all-contributors:${takenBranch}` })
+      .reply(200, [{ number: 5, user: { login: 'jane' } }])
+
+      // So it tries the next name, which is free
+      .get(
+        `/repos/all-contributors/all-contributors-bot/git/ref/heads%2Fall-contributors%2Fadd-contributors-2`,
+      )
+      .reply(404)
+
+      .get('/repos/all-contributors/all-contributors-bot/contents/.all-contributorsrc?ref=main')
       .reply(200, reposGetContentsAllContributorsRCdata)
 
       .get('/users/jakebolam')
       .reply(200, usersGetByUsernameJakeBolamdata)
 
-      .get('/repos/all-contributors/all-contributors-bot/contents/README.md')
-      .query({ ref: 'all-contributors/add-jakebolam' })
+      .get('/repos/all-contributors/all-contributors-bot/contents/README.md?ref=main')
       .reply(200, reposGetContentsREADMEMDdata)
 
-      .get('/repos/all-contributors/all-contributors-bot/pulls')
-      .query({
-        state: 'open',
-        head: 'all-contributors:all-contributors/add-jakebolam',
+      .get(`/repos/all-contributors/all-contributors-bot/git/ref/heads%2Fmain`)
+      .reply(200, gitGetRefdata)
+
+      .post(`/repos/all-contributors/all-contributors-bot/git/refs`)
+      .reply(201, async (request) => {
+        expect((await request.json()).ref).toBe(`refs/heads/${nextBranch}`);
+        return gitCreateRefdata;
       })
-      // called twice: once in setupRepository, once to get the existing PR to update
-      .times(2)
-      .reply(200, [
-        {
-          number: 1,
-          html_url: 'https://github.com/all-contributors/all-contributors-bot/pull/1',
-          body: 'This pull request was opened by the all-contributors bot. It adds:\n\n- @jakebolam for code ([requested by @jakebolam](https://github.com/all-contributors/all-contributors-bot/pull/1#issuecomment-1))',
-        },
-      ])
 
       .put(`/repos/all-contributors/all-contributors-bot/contents/.all-contributorsrc`)
       .reply(200, async (request) => {
-        expect(await request.json()).toMatchSnapshot('request body');
+        expect((await request.json()).branch).toBe(nextBranch);
         return reposUpdateFiledata;
       })
 
       .put(`/repos/all-contributors/all-contributors-bot/contents/README.md`)
       .reply(200, async (request) => {
-        expect(await request.json()).toMatchSnapshot('request body');
+        expect((await request.json()).branch).toBe(nextBranch);
         return reposUpdateFiledata;
       })
 
@@ -446,21 +496,79 @@ describe('issue_comment event', () => {
       .get('/repos/all-contributors/all-contributors-bot/contents/.all-contributorsrc?ref=main')
       .reply(200, reposGetContentsAllContributorsRCdata)
 
+      // A new PR is opened from the numbered branch; jane's PR is left alone
       .post(`/repos/all-contributors/all-contributors-bot/pulls`)
-      .reply(422, async (request) => {
-        expect(await request.json()).toMatchSnapshot('request body');
+      .reply(201, async (request) => {
+        expect((await request.json()).head).toBe(nextBranch);
+        return pullsCreatedata;
       })
 
-      // The bot updates the open PR's title and body
+      .post('/repos/all-contributors/all-contributors-bot/issues/1/comments')
+      .reply(200);
+
+    await probot.receive({
+      name: 'issue_comment',
+      id: '1',
+      payload: issueCommentCreatedPayload,
+    });
+
+    // No DELETE or PATCH was mocked, so jane's branch and PR were not touched
+    expect(mock.activeMocks()).toStrictEqual([]);
+  });
+
+  test('Happy path, a request for a different person is added to the open bot PR', async () => {
+    // The open bot PR's branch already adds jane, from an earlier request
+    const [openBotPullRequest] = pullsListOpenBotPrData;
+    const openBotBranch = openBotPullRequest.head.ref;
+
+    const mock = nock('https://api.github.com')
+      .get('/repos/all-contributors/all-contributors-bot/pulls')
+      .query({ state: 'open', per_page: '100' })
+      .reply(200, pullsListOpenBotPrData)
+
+      // Files are read from the open PR's branch, not the default branch
+      .get('/repos/all-contributors/all-contributors-bot/contents/.all-contributorsrc')
+      .query({ ref: openBotBranch })
+      .reply(200, reposGetContentsAllContributorsRCdataWithJane)
+
+      .get('/users/jakebolam')
+      .reply(200, usersGetByUsernameJakeBolamdata)
+
+      .get('/repos/all-contributors/all-contributors-bot/contents/README.md')
+      .query({ ref: openBotBranch })
+      .reply(200, reposGetContentsREADMEMDdata)
+
+      // Both commits go to the open PR's branch, and the config keeps jane
+      .put(`/repos/all-contributors/all-contributors-bot/contents/.all-contributorsrc`)
+      .reply(200, async (request) => {
+        const body = await request.json();
+        expect(body.branch).toBe(openBotBranch);
+        const logins = decodeContent(body).contributors.map((c) => c.login);
+        expect(logins).toContain('jane');
+        expect(logins).toContain('jakebolam');
+        return reposUpdateFiledata;
+      })
+
+      .put(`/repos/all-contributors/all-contributors-bot/contents/README.md`)
+      .reply(200, async (request) => {
+        expect((await request.json()).branch).toBe(openBotBranch);
+        return reposUpdateFiledata;
+      })
+
+      // Default branch config, read to build the PR title
+      .get('/repos/all-contributors/all-contributors-bot/contents/.all-contributorsrc?ref=main')
+      .reply(200, reposGetContentsAllContributorsRCdata)
+
+      // The bot updates the open PR directly: no create attempt, no second lookup
       .patch('/repos/all-contributors/all-contributors-bot/pulls/1')
       .reply(200, async (request) => {
-        expect(await request.json()).toMatchSnapshot('request body');
+        expect((await request.json()).body).toContain('@jakebolam');
         return {};
       })
 
       .post('/repos/all-contributors/all-contributors-bot/issues/1/comments')
       .reply(200, async (request) => {
-        expect(await request.json()).toMatchSnapshot('request body');
+        expect((await request.json()).body).toContain(openBotPullRequest.html_url);
       });
 
     await probot.receive({
@@ -469,16 +577,14 @@ describe('issue_comment event', () => {
       payload: issueCommentCreatedPayload,
     });
 
+    // No new branch was created: nock would fail on an unmocked POST /git/refs
     expect(mock.activeMocks()).toStrictEqual([]);
-    expect(output).toMatchSnapshot('logs');
   });
 
   test('Happy path, second comment adds a new type for existing contributor to an existing PR if it is open.', async () => {
     // The default branch before this PR: jakebolam doesn't have `code` yet,
     // because the first comment's request (already on the PR branch) added it
-    const defaultBranchConfig = JSON.parse(
-      Buffer.from(reposGetContentsAllContributorsRCdata.content, 'base64').toString(),
-    );
+    const defaultBranchConfig = decodeContent(reposGetContentsAllContributorsRCdata);
     defaultBranchConfig.contributors[0].contributions = ['ideas', 'infra', 'test'];
     const reposGetContentsDefaultBranchRCdata = {
       ...reposGetContentsAllContributorsRCdata,
@@ -487,40 +593,35 @@ describe('issue_comment event', () => {
 
     const deleteScope = nock('https://api.github.com')
       .delete(
-        '/repos/all-contributors/all-contributors-bot/git/refs/heads%2Fall-contributors%2Fadd-jakebolam',
+        '/repos/all-contributors/all-contributors-bot/git/refs/heads%2Fall-contributors%2Fadd-contributors',
       )
       .reply(204);
     const mock = nock('https://api.github.com')
-      .get(
-        `/repos/all-contributors/all-contributors-bot/git/ref/heads%2Fall-contributors%2Fadd-jakebolam`,
-      )
-      .reply(200, gitGetRefdata)
+      .get('/repos/all-contributors/all-contributors-bot/pulls')
+      .query({ state: 'open', per_page: '100' })
+      .reply(200, [
+        {
+          number: 1,
+          html_url: 'https://github.com/all-contributors/all-contributors-bot/pull/1',
+          body: 'This pull request was opened by the all-contributors bot. It adds:\n\n- @jakebolam for code ([requested by @jakebolam](https://github.com/all-contributors/all-contributors-bot/pull/1#issuecomment-1))\n\n[skip ci]',
+          head: {
+            ref: 'all-contributors/add-contributors',
+            repo: { full_name: 'all-contributors/all-contributors-bot' },
+          },
+          user: { login: 'allcontributors[bot]' },
+        },
+      ])
 
       .get('/repos/all-contributors/all-contributors-bot/contents/.all-contributorsrc')
-      .query({ ref: 'all-contributors/add-jakebolam' })
+      .query({ ref: 'all-contributors/add-contributors' })
       .reply(200, reposGetContentsAllContributorsRCdata)
 
       .get('/users/jakebolam')
       .reply(200, usersGetByUsernameJakeBolamdata)
 
       .get('/repos/all-contributors/all-contributors-bot/contents/README.md')
-      .query({ ref: 'all-contributors/add-jakebolam' })
+      .query({ ref: 'all-contributors/add-contributors' })
       .reply(200, reposGetContentsREADMEMDdata)
-
-      .get('/repos/all-contributors/all-contributors-bot/pulls')
-      .query({
-        state: 'open',
-        head: 'all-contributors:all-contributors/add-jakebolam',
-      })
-      // called twice: once in setupRepository, once to get the existing PR to update
-      .times(2)
-      .reply(200, [
-        {
-          number: 1,
-          html_url: 'https://github.com/all-contributors/all-contributors-bot/pull/1',
-          body: 'This pull request was opened by the all-contributors bot. It adds:\n\n- @jakebolam for code ([requested by @jakebolam](https://github.com/all-contributors/all-contributors-bot/pull/1#issuecomment-1))\n\n[skip ci]',
-        },
-      ])
 
       .put(`/repos/all-contributors/all-contributors-bot/contents/.all-contributorsrc`)
       .reply(200, async (request) => {
@@ -537,11 +638,6 @@ describe('issue_comment event', () => {
       // Default branch config, read to build the PR title
       .get('/repos/all-contributors/all-contributors-bot/contents/.all-contributorsrc?ref=main')
       .reply(200, reposGetContentsDefaultBranchRCdata)
-
-      .post(`/repos/all-contributors/all-contributors-bot/pulls`)
-      .reply(422, async (request) => {
-        expect(await request.json()).toMatchSnapshot('request body');
-      })
 
       // The bot updates the open PR's title and body
       .patch('/repos/all-contributors/all-contributors-bot/pulls/1')
@@ -577,8 +673,12 @@ describe('issue_comment event', () => {
 
     let pullRequest;
     const mock = nock('https://api.github.com')
+      .get('/repos/all-contributors/all-contributors-bot/pulls')
+      .query({ state: 'open', per_page: '100' })
+      .reply(200, [])
+
       .get(
-        `/repos/all-contributors/all-contributors-bot/git/ref/heads%2Fall-contributors%2Fadd-jakebolam`,
+        `/repos/all-contributors/all-contributors-bot/git/ref/heads%2Fall-contributors%2Fadd-contributors`,
       )
       .reply(404)
 
@@ -625,8 +725,12 @@ describe('issue_comment event', () => {
 
   test('Fail path, add existing contributor with already exist contribution type', async () => {
     const mock = nock('https://api.github.com')
+      .get('/repos/all-contributors/all-contributors-bot/pulls')
+      .query({ state: 'open', per_page: '100' })
+      .reply(200, [])
+
       .get(
-        `/repos/all-contributors/all-contributors-bot/git/ref/heads%2Fall-contributors%2Fadd-jakebolam`,
+        `/repos/all-contributors/all-contributors-bot/git/ref/heads%2Fall-contributors%2Fadd-contributors`,
       )
       .reply(404)
 
@@ -653,8 +757,12 @@ describe('issue_comment event', () => {
 
   test('.all-contributorsrc has 26 files', async () => {
     const mock = nock('https://api.github.com')
+      .get('/repos/all-contributors/all-contributors-bot/pulls')
+      .query({ state: 'open', per_page: '100' })
+      .reply(200, [])
+
       .get(
-        `/repos/all-contributors/all-contributors-bot/git/ref/heads%2Fall-contributors%2Fadd-jakebolam`,
+        `/repos/all-contributors/all-contributors-bot/git/ref/heads%2Fall-contributors%2Fadd-contributors`,
       )
       .reply(404)
 
@@ -681,8 +789,12 @@ describe('issue_comment event', () => {
 
   test('invalid .all-contributorsrc', async () => {
     const mock = nock('https://api.github.com')
+      .get('/repos/all-contributors/all-contributors-bot/pulls')
+      .query({ state: 'open', per_page: '100' })
+      .reply(200, [])
+
       .get(
-        `/repos/all-contributors/all-contributors-bot/git/ref/heads%2Fall-contributors%2Fadd-jakebolam`,
+        `/repos/all-contributors/all-contributors-bot/git/ref/heads%2Fall-contributors%2Fadd-contributors`,
       )
       .reply(404)
 
@@ -706,8 +818,12 @@ describe('issue_comment event', () => {
 
   test('User has no name and blog', async () => {
     const mock = nock('https://api.github.com')
+      .get('/repos/all-contributors/all-contributors-bot/pulls')
+      .query({ state: 'open', per_page: '100' })
+      .reply(200, [])
+
       .get(
-        `/repos/all-contributors/all-contributors-bot/git/ref/heads%2Fall-contributors%2Fadd-jakebolam`,
+        `/repos/all-contributors/all-contributors-bot/git/ref/heads%2Fall-contributors%2Fadd-contributors`,
       )
       .reply(404)
 
@@ -768,8 +884,12 @@ describe('issue_comment event', () => {
 
   test('skipCi=false', async () => {
     const mock = nock('https://api.github.com')
+      .get('/repos/all-contributors/all-contributors-bot/pulls')
+      .query({ state: 'open', per_page: '100' })
+      .reply(200, [])
+
       .get(
-        `/repos/all-contributors/all-contributors-bot/git/ref/heads%2Fall-contributors%2Fadd-jakebolam`,
+        `/repos/all-contributors/all-contributors-bot/git/ref/heads%2Fall-contributors%2Fadd-contributors`,
       )
       .reply(404)
 
@@ -864,8 +984,12 @@ describe('issue_comment event', () => {
   test('Happy path, add correct new multiple contributors', async () => {
     // One comment adds two people: expect one branch, one write per file and one PR
     const mock = nock('https://api.github.com')
+      .get('/repos/all-contributors/all-contributors-bot/pulls')
+      .query({ state: 'open', per_page: '100' })
+      .reply(200, [])
+
       .get(
-        `/repos/all-contributors/all-contributors-bot/git/ref/heads%2Fall-contributors%2Fadd-tenshiamd-and-1-more`,
+        `/repos/all-contributors/all-contributors-bot/git/ref/heads%2Fall-contributors%2Fadd-contributors`,
       )
       .reply(404)
 
@@ -938,8 +1062,12 @@ describe('issue_comment event', () => {
       '@all-contributors please add jakebolam for code. please add gr2m for design';
 
     const mock = nock('https://api.github.com')
+      .get('/repos/all-contributors/all-contributors-bot/pulls')
+      .query({ state: 'open', per_page: '100' })
+      .reply(200, [])
+
       .get(
-        `/repos/all-contributors/all-contributors-bot/git/ref/heads%2Fall-contributors%2Fadd-jakebolam-and-1-more`,
+        `/repos/all-contributors/all-contributors-bot/git/ref/heads%2Fall-contributors%2Fadd-contributors`,
       )
       .reply(404)
 
