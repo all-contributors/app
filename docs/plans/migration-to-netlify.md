@@ -1,6 +1,7 @@
 # Migration to Netlify
 
-Date: 2026-12-06
+- **Date:** 2026-12-06
+- **Tracking Issue:** [#744](https://github.com/all-contributors/app/issues/744)
 
 This lays out a plan for us to move the deployment of the All Contributors app from our current Vercel-hosted instance to a Netlify-hosted one.
 
@@ -256,18 +257,17 @@ An org admin uninstalls the app.
 
 ## Issue Breakdown
 
-1. Add this plan to the repo
-2. Create new Netlify function
-3. Add a `netlify.toml`
-4. Create the Netlify site
-5. Create New Test GH App
-6. Test Deploy with Test App
-7. Create `release` branch
-8. Create branch protections for the `release` branch
-9. Create new production environment
-10. Create `promote-release` workflow
-11. Create new `release` workflow
-12. Prod switchover
-13. Uninstall Vercel app
-14. Cleanup Vercel code
-15. Update documentation
+1. Add this plan to the repo ([#790](https://github.com/all-contributors/app/issues/790))
+2. Create new Netlify function ([#791](https://github.com/all-contributors/app/issues/791))
+3. Add a `netlify.toml` ([#792](https://github.com/all-contributors/app/issues/792))
+4. Create the Netlify site ([#793](https://github.com/all-contributors/app/issues/793))
+5. Create New Test GH App ([#794](https://github.com/all-contributors/app/issues/794))
+6. Test Deploy with Test App ([#795](https://github.com/all-contributors/app/issues/795))
+7. Create `release` branch ([#796](https://github.com/all-contributors/app/issues/796))
+8. Create new production environment ([#797](https://github.com/all-contributors/app/issues/797))
+9. Create `promote-release` workflow ([#799](https://github.com/all-contributors/app/issues/799))
+10. Create new `release` workflow ([#800](https://github.com/all-contributors/app/issues/800))
+11. Prod switchover ([#801](https://github.com/all-contributors/app/issues/801))
+12. Uninstall Vercel app ([#802](https://github.com/all-contributors/app/issues/802))
+13. Cleanup Vercel code ([#803](https://github.com/all-contributors/app/issues/803))
+14. Update documentation ([#804](https://github.com/all-contributors/app/issues/804))
