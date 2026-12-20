@@ -70,6 +70,30 @@ describe('Repository.createPullRequest', () => {
       pullCreated: false,
     });
   });
+
+  test("throws GitHub's error when a 422 isn't about an open pull request", async () => {
+    const githubError = Object.assign(new Error('No commits between main and branch'), {
+      status: 422,
+    });
+    const update = vi.fn();
+    const repository = fakeRepository({
+      create: async () => {
+        throw githubError;
+      },
+      list: async () => ({ data: [] }),
+      update,
+    });
+
+    await expect(
+      repository.createPullRequest({
+        title: 'docs: add octocat as a contributor for code',
+        header: 'Adds contributors',
+        body: '- @octocat for code',
+        branchName: 'all-contributors/add-contributors',
+      }),
+    ).rejects.toBe(githubError);
+    expect(update).not.toHaveBeenCalled();
+  });
 });
 
 /**
