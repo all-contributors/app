@@ -352,7 +352,7 @@ exports[`issue_comment event > Fail path, empty repository (no commits) > logs 1
     "id": "1",
     "isKnownError": true,
     "level": 30,
-    "msg": "⚠️ You need at least a README.md file committed to: (all-contributors/all-contributors-bot) for me to be able to add contributors. Please commit a README.md file and try again.",
+    "msg": "⚠️ You need at least a \`README.md\` file committed to \`all-contributors/all-contributors-bot\` for me to be able to add contributors. Please commit a \`README.md\` file and try again.",
     "name": "event",
   },
 ]
@@ -362,7 +362,7 @@ exports[`issue_comment event > Fail path, empty repository (no commits) > reques
 {
   "body": "@jakebolam 
 
-⚠️ You need at least a README.md file committed to: (all-contributors/all-contributors-bot) for me to be able to add contributors. Please commit a README.md file and try again.",
+⚠️ You need at least a \`README.md\` file committed to \`all-contributors/all-contributors-bot\` for me to be able to add contributors. Please commit a \`README.md\` file and try again.",
 }
 `;
 
