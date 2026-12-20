@@ -560,16 +560,16 @@ describe('issue_comment event', () => {
       )
       .reply(404)
 
-      .get('/repos/all-contributors/all-contributors-bot/contents/.all-contributorsrc?ref=master')
+      .get('/repos/all-contributors/all-contributors-bot/contents/.all-contributorsrc?ref=main')
       .reply(200, reposGetContentsAllContributorsRCdata)
 
       .get('/users/jakebolam')
       .reply(200, usersGetByUsernameJakeBolamdata)
 
-      .get('/repos/all-contributors/all-contributors-bot/contents/README.md?ref=master')
+      .get('/repos/all-contributors/all-contributors-bot/contents/README.md?ref=main')
       .reply(200, reposGetContentsREADMEMDdata)
 
-      .get(`/repos/all-contributors/all-contributors-bot/git/ref/heads%2Fmaster`)
+      .get(`/repos/all-contributors/all-contributors-bot/git/ref/heads%2Fmain`)
       .reply(200, gitGetRefdata)
 
       .post(`/repos/all-contributors/all-contributors-bot/git/refs`)
@@ -582,7 +582,7 @@ describe('issue_comment event', () => {
       .reply(200, reposUpdateFiledata)
 
       // Default branch config, read to build the PR title
-      .get('/repos/all-contributors/all-contributors-bot/contents/.all-contributorsrc?ref=master')
+      .get('/repos/all-contributors/all-contributors-bot/contents/.all-contributorsrc?ref=main')
       .reply(200, reposGetContentsAllContributorsRCdata)
 
       .post(`/repos/all-contributors/all-contributors-bot/pulls`)
