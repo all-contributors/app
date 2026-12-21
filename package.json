@@ -42,7 +42,7 @@
   "devDependencies": {
     "@eslint/js": "10.0.1",
     "@eslint/markdown": "9.0.0",
-    "@octokit/openapi-webhooks": "12.2.0",
+    "@octokit/openapi-webhooks": "12.2.1",
     "@vitest/coverage-v8": "5.1.2",
     "eslint": "10.17.0",
     "eslint-plugin-import-x": "4.20.3",
