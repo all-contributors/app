@@ -376,7 +376,8 @@
         "code",
         "maintenance",
         "tool",
-        "infra"
+        "infra",
+        "doc"
       ]
     },
     {
