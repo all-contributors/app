@@ -70,7 +70,7 @@ Here's roughly what I'd include:
 publish = "public"
 functions = "netlify/functions"
 
-# Map a clean webhook path to the Netlify function
+# Map to the old location for backwards compatibility
 [[redirects]]
 from = "/api/github/webhooks"
 to = "/.netlify/functions/webhooks"
