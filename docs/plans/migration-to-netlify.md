@@ -69,6 +69,12 @@ Here's roughly what I'd include:
 [build]
 publish = "public"
 functions = "netlify/functions"
+
+# Map a clean webhook path to the Netlify function
+[[redirects]]
+from = "/api/github/webhooks"
+to = "/.netlify/functions/webhooks"
+status = 200
 ```
 
 - publish = `"public"` preserves the existing public assets.
