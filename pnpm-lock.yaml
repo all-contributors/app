@@ -188,6 +188,9 @@ importers:
       '@all-contributors/cli':
         specifier: ^7.0.3
         version: 7.0.3
+      '@probot/adapter-aws-lambda-serverless':
+        specifier: ^5.0.1
+        version: 5.0.1
       '@vitest/eslint-plugin':
         specifier: ^1.6.28
         version: 1.6.28(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(typescript@6.0.3)(vitest@5.1.2)
@@ -1035,6 +1038,10 @@ packages:
     resolution: {integrity: sha512-SEeaJLb3qBNF/OaXnaR1NmmBbFYk1zC0ZH/52fATcRPLFg/p791YrcyFFy44Bo9sLaGuSuLp5Q6axbb/O+v/RA==}
     engines: {node: ^14.18.0 || >=16.0.0}
 
+  '@probot/adapter-aws-lambda-serverless@5.0.1':
+    resolution: {integrity: sha512-4MtJpzh5uLqJxM4r8UXMbB8X8kT8m3CRS/v/JPHy2s40/Aj88ussygWMVjdTbTehtWZff5GdJsQsoVg4msPWJQ==}
+    engines: {node: '>=22'}
+
   '@probot/get-private-key@2.1.1':
     resolution: {integrity: sha512-i20LJE0751wWDCiTQmyS6UM65vNWOZMim/DAxIFQWfoPJSBPdFPgNffG1XbTiMfl4et8JCBZWab9ldxDtzhcWw==}
     engines: {node: '>= 18'}
@@ -1159,6 +1166,9 @@ packages:
 
   '@tybys/wasm-util@0.10.4':
     resolution: {integrity: sha512-W3c4gRigFS0T/Ma4qIYF3GDAc5AQdHb1yL5znJT1Zv1YaD9Kitx656wBjvr19qbiosmZT8lWDM5BEMynUqX65A==}
+
+  '@types/aws-lambda@8.10.166':
+    resolution: {integrity: sha512-D0K6JnYd9O8ufmvN+bVyiPuTXjwA1ip57btiuKtLgccYKbmyV1vWJdS/h2vd2IEYddCaTXpb3sxOTya1PLYjgA==}
 
   '@types/chai@5.2.3':
     resolution: {integrity: sha512-Mw558oeA9fFbv65/y4mHtXDs9bPnFMZAL/jxdPFUpOHHIXX91mcgEHbS5Lahr+pwZFR8A7GQleRWeI6cGFC2UA==}
@@ -1995,6 +2005,10 @@ packages:
 
   longest-streak@3.1.0:
     resolution: {integrity: sha512-9Ri+o0JYgehTaVBBDoMqIl8GXtbWg711O3srftcHhZ0dqnETqLaoIK0x17fUw9rFSlK/0NlsKe0Ahhyl5pXE2g==}
+
+  lowercase-keys@4.0.1:
+    resolution: {integrity: sha512-wI9Nui/L8VfADa/cr/7NQruaASk1k23/Uh1khQ02BCVYiiy8F4AhOGnQzJy3Fl/c44GnYSbZHv8g7EcG3kJ1Qg==}
+    engines: {node: '>=20'}
 
   lru-cache@11.5.3:
     resolution: {integrity: sha512-U4N8FgzmWxc8k1VH8Kr6lQg18U7Fjvby6wXHVRX/ZZ7IwWbRMgrRbP0Wrb5q5NVinryp4SQampHKdvtecItxUg==}
@@ -3316,6 +3330,12 @@ snapshots:
 
   '@pkgr/core@0.3.6': {}
 
+  '@probot/adapter-aws-lambda-serverless@5.0.1':
+    dependencies:
+      '@types/aws-lambda': 8.10.166
+      lowercase-keys: 4.0.1
+      probot: 14.3.7
+
   '@probot/get-private-key@2.1.1': {}
 
   '@probot/octokit-plugin-config@4.1.0(@octokit/core@7.0.8)':
@@ -3390,6 +3410,8 @@ snapshots:
     dependencies:
       tslib: 2.9.1
     optional: true
+
+  '@types/aws-lambda@8.10.166': {}
 
   '@types/chai@5.2.3':
     dependencies:
@@ -4131,6 +4153,8 @@ snapshots:
       p-locate: 5.0.0
 
   longest-streak@3.1.0: {}
+
+  lowercase-keys@4.0.1: {}
 
   lru-cache@11.5.3: {}
 
