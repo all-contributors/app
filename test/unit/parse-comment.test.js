@@ -225,6 +225,41 @@ describe('parseComment', () => {
     });
   });
 
+  test('Merge contributions when the same user is added in separate sentences', () => {
+    expect(
+      parseComment(
+        `@${testBotName} please add @jane for code. Please add @jane for doc and review`,
+      ),
+    ).toEqual({
+      action: 'add',
+      contributors: {
+        jane: ['code', 'doc', 'review'],
+      },
+    });
+  });
+
+  test('Merge contributions when the same user is added with different casing', () => {
+    expect(
+      parseComment(`@${testBotName} please add @Jane for code. Please add @jane for doc`),
+    ).toEqual({
+      action: 'add',
+      contributors: {
+        Jane: ['code', 'doc'],
+      },
+    });
+  });
+
+  test('Do not duplicate a contribution named by an alias as well as its type', () => {
+    expect(
+      parseComment(`@${testBotName} please add @jane for docs, documentation and coding, code`),
+    ).toEqual({
+      action: 'add',
+      contributors: {
+        jane: ['doc', 'code'],
+      },
+    });
+  });
+
   test('Intent unknown', () => {
     expect(parseComment(`@${testBotName} please lollmate for tool`)).toEqual({
       action: false,
