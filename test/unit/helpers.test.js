@@ -191,6 +191,27 @@ describe('helpers', () => {
       expect(validUrl).toEqual(`http://${url}`);
     });
 
+    test('returns valid link - uppercase host and scheme', async () => {
+      expect(generateValidProfileLink('https://Example.COM', githubProfileUrl)).toEqual(
+        'https://Example.COM',
+      );
+      expect(generateValidProfileLink('HTTPS://example.com', githubProfileUrl)).toEqual(
+        'HTTPS://example.com',
+      );
+      expect(generateValidProfileLink('Example.com', githubProfileUrl)).toEqual(
+        'http://Example.com',
+      );
+    });
+
+    test('returns valid link - long top-level domain', async () => {
+      expect(generateValidProfileLink('example.technology', githubProfileUrl)).toEqual(
+        'http://example.technology',
+      );
+      expect(
+        generateValidProfileLink('https://www.example.museum/about', githubProfileUrl),
+      ).toEqual('https://www.example.museum/about');
+    });
+
     test('returns valid link - incomplete URL format', async () => {
       let url = 'contributor';
       let validUrl = generateValidProfileLink(url, githubProfileUrl);
