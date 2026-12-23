@@ -40,6 +40,7 @@ Create a file named `.env` with the following template:
 APP_ID=
 WEBHOOK_SECRET=development
 PRIVATE_KEY=
+BOT_LOGIN=
 ```
 
 **Values**
@@ -47,6 +48,7 @@ PRIVATE_KEY=
 - `APP_ID`, you can get this from the General tab on the developer settings for your app
 - `WEBHOOK_SECRET`, leave as development (you set this on app setup)
 - `PRIVATE_KEY` when you generated the private key from your app, you should have a `allcontributorsbot.pem` file locally (or similar). run `openssl base64 < allcontributorsbot.pem | tr -d '\n' | pbcopy` on the file which will copy the base64 contents onto your clipboard, paste that into the line for `PRIVATE_KEY`
+- `BOT_LOGIN`, your test app's slug followed by `[bot]`, such as `my-test-app[bot]`. The slug is the last part of your app's public page URL, `github.com/apps/<slug>`. The bot uses this login to ignore its own comments and to find the contributor PRs it opened. Production leaves it unset and uses `allcontributors[bot]`.
 
 ## 4. Setup a test GitHub repository/with issues PR
 
