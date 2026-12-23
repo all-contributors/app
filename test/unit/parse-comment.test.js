@@ -159,6 +159,17 @@ describe('parseComment', () => {
     );
   });
 
+  test('Support single words that map to camelCase types (like managing)', () => {
+    expect(
+      parseComment(`@${testBotName} please add @jakebolam for infrastructure, managing`),
+    ).toEqual({
+      action: 'add',
+      contributors: {
+        jakebolam: ['infra', 'projectManagement'],
+      },
+    });
+  });
+
   // TODO: Looks like this is impossible to parse correctly, maybe we can change the format instead
   // test('Add multiple users in 1 hit - for some contributions', () => {
   //     expect(
