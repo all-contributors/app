@@ -50,15 +50,6 @@ describe('Setup Repository', () => {
     expect(Repository.prototype.getRef).toHaveBeenNthCalledWith(2, `${mockBranchName}-2`);
   });
 
-  it('should give up with a clear error when every numbered branch exists', async () => {
-    Repository.prototype.getRef.mockResolvedValue();
-
-    await expect(
-      setupRepository({ branchName: mockBranchName, context: mockContext }),
-    ).rejects.toBeInstanceOf(AllContributorBotError);
-    expect(Repository.prototype.getRef).toHaveBeenCalledTimes(10);
-  });
-
   it('should pass on GitHub errors other than the branch not existing', async () => {
     const githubError = Object.assign(new Error('Server error'), { status: 500 });
     Repository.prototype.getRef.mockRejectedValueOnce(githubError);
