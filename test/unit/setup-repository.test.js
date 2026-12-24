@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-import { AllContributorBotError, BranchNotFoundError } from '../../lib/modules/errors.js';
+import { BranchNotFoundError } from '../../lib/modules/errors.js';
 import Repository from '../../lib/modules/repository.js';
 import setupRepository from '../../lib/setup-repository.js';
 
