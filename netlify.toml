@@ -1,9 +1,3 @@
 [build]
 publish = "public"
 functions = "netlify/functions"
-
-# Map to the old location for backwards compatibility
-[[redirects]]
-from = "/api/github/webhooks"
-to = "/.netlify/functions/webhooks"
-status = 200
