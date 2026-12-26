@@ -188,6 +188,9 @@ importers:
       '@all-contributors/cli':
         specifier: ^7.0.3
         version: 7.0.3
+      '@netlify/aws-lambda-compat':
+        specifier: ^3.0.1
+        version: 3.0.1
       '@probot/adapter-aws-lambda-serverless':
         specifier: ^5.0.1
         version: 5.0.1
@@ -557,6 +560,14 @@ packages:
     peerDependencies:
       '@emnapi/core': ^1.7.1 || 2.0.0-beta.2 || 2.0.0-beta.3
       '@emnapi/runtime': ^1.7.1 || 2.0.0-beta.2 || 2.0.0-beta.3
+
+  '@netlify/aws-lambda-compat@3.0.1':
+    resolution: {integrity: sha512-t11uUbmX868RANGMEukpb9DRmjvV+jGDrpUcZtccnsx7g5uok4cdvLEn7na7/pSm68FU+OcYN4MKS6Ejidp4Ag==}
+    engines: {node: '>=22.12.0'}
+
+  '@netlify/types@4.1.0':
+    resolution: {integrity: sha512-7ZEBvOy3HeOLXfEyFRv22+OZEWXH6AzPckPt6W9chKDKIchOlwgDwdWDbP+SwomRMa6tuu8b1y+mrKCf1C34/Q==}
+    engines: {node: '>=22.12.0'}
 
   '@octokit/auth-app@8.3.1':
     resolution: {integrity: sha512-XHWxZsF4mvGTQCv7AOxgby9t9OjVO19FBuKq+QmyBxFrf+B2hR/P5j/MTF8g95bITf8cRtR17KIXThpFNqiKbg==}
@@ -2995,6 +3006,12 @@ snapshots:
       '@emnapi/runtime': 2.0.0-beta.3
       '@tybys/wasm-util': 0.10.4
     optional: true
+
+  '@netlify/aws-lambda-compat@3.0.1':
+    dependencies:
+      '@netlify/types': 4.1.0
+
+  '@netlify/types@4.1.0': {}
 
   '@octokit/auth-app@8.3.1':
     dependencies:
