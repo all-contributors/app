@@ -1,6 +1,20 @@
-import { describe, expect, test } from 'vitest';
+import { contributionTypes } from '@all-contributors/contribution-types';
+import { describe, expect, test, vi } from 'vitest';
 
 import parseComment from '../../lib/parse-comment.js';
+
+vi.mock('@all-contributors/contribution-types', async (importOriginal) => {
+  const original = await importOriginal();
+  return {
+    ...original,
+    contributionTypes: {
+      ...original.contributionTypes,
+      // A type the parser has never heard of, to show new types need no change here.
+      // Applies to the whole file, but only the 'contribution types' block relies on it.
+      newCamelType: { description: 'New camel type', symbol: '🆕' },
+    },
+  };
+});
 
 describe('parseComment', () => {
   const testBotName = 'all-contributors';
@@ -159,6 +173,17 @@ describe('parseComment', () => {
     );
   });
 
+  test('Support single words that map to camelCase types (like managing)', () => {
+    expect(
+      parseComment(`@${testBotName} please add @jakebolam for infrastructure, managing`),
+    ).toEqual({
+      action: 'add',
+      contributors: {
+        jakebolam: ['infra', 'projectManagement'],
+      },
+    });
+  });
+
   // TODO: Looks like this is impossible to parse correctly, maybe we can change the format instead
   // test('Add multiple users in 1 hit - for some contributions', () => {
   //     expect(
@@ -228,6 +253,18 @@ describe('parseComment', () => {
   test('Intent unknown', () => {
     expect(parseComment(`@${testBotName} please lollmate for tool`)).toEqual({
       action: false,
+    });
+  });
+
+  describe('contribution types', () => {
+    // After "doc and" because compromise reads "for example" as the phrase, not the type
+    test.each(Object.keys(contributionTypes))('Recognizes %s', (type) => {
+      expect(parseComment(`@${testBotName} please add jakebolam for doc and ${type}`)).toEqual({
+        action: 'add',
+        contributors: {
+          jakebolam: type === 'doc' ? ['doc'] : ['doc', type],
+        },
+      });
     });
   });
 });

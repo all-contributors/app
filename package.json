@@ -34,6 +34,7 @@
   },
   "dependencies": {
     "@all-contributors/cli": "^7.0.3",
+    "@all-contributors/contribution-types": "^0.2.1",
     "@probot/adapter-aws-lambda-serverless": "^5.0.1",
     "@vitest/eslint-plugin": "^1.6.28",
     "commit-conv": "^1.0.3",
