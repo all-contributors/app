@@ -1130,6 +1130,27 @@ This project's configuration file has malformed JSON: .all-contributorsrc. Error
 }
 `;
 
+exports[`issue_comment event > invalid commitType in .all-contributorsrc > logs 1`] = `
+[
+  {
+    "error": "AllContributorBotError",
+    "id": "1",
+    "isKnownError": true,
+    "level": 30,
+    "msg": "This project's configuration file has an invalid \`commitType\` or \`commitConvention\`: .all-contributorsrc. Error: "chore(someScope)" isn't a tag in the angular convention",
+    "name": "event",
+  },
+]
+`;
+
+exports[`issue_comment event > invalid commitType in .all-contributorsrc > request body 1`] = `
+{
+  "body": "@jakebolam 
+
+This project's configuration file has an invalid \`commitType\` or \`commitConvention\`: .all-contributorsrc. Error: "chore(someScope)" isn't a tag in the angular convention",
+}
+`;
+
 exports[`issue_comment event > skipCi=false > logs 1`] = `
 [
   {
