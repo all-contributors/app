@@ -498,9 +498,11 @@ exports[`issue_comment event > Happy path, add correct new contributor > request
 {
   "body": "@jakebolam 
 
-@jakebolam is already a contributor for code, infra, adding them for doc
+I've opened [a pull request](https://github.com/all-contributors/all-contributors-bot/pull/1347) to add:
 
-I've put up [a pull request](https://github.com/all-contributors/all-contributors-bot/pull/1347) for these changes! :tada:",
+- @jakebolam for doc. This user has already been added for code, infra.
+
+:tada: :tada: :tada:",
 }
 `;
 
@@ -595,9 +597,11 @@ exports[`issue_comment event > Happy path, add correct new contributor, no allco
 {
   "body": "@jakebolam 
 
-Adding @jakebolam for code, doc, infra
+I've opened [a pull request](https://github.com/all-contributors/all-contributors-bot/pull/1347) to add:
 
-I've put up [a pull request](https://github.com/all-contributors/all-contributors-bot/pull/1347) for these changes! :tada:",
+- @jakebolam for code, doc, infra
+
+:tada: :tada: :tada:",
 }
 `;
 
@@ -699,11 +703,13 @@ exports[`issue_comment event > Happy path, add correct new multiple contributors
 {
   "body": "@jakebolam 
 
-Adding @tenshiamd for code, doc, infra
+I've opened [a pull request](https://github.com/all-contributors/all-contributors-bot/pull/1347) to add:
 
-Adding @gr2m for design, test
+- @tenshiamd for code, doc, infra
 
-I've put up [a pull request](https://github.com/all-contributors/all-contributors-bot/pull/1347) for these changes! :tada:",
+- @gr2m for design, test
+
+:tada: :tada: :tada:",
 }
 `;
 
@@ -768,9 +774,11 @@ exports[`issue_comment event > Happy path, second comment adds a new type for ex
 {
   "body": "@jakebolam 
 
-Adding @jakebolam for review
+I found an [existing all-contributors PR](https://github.com/all-contributors/all-contributors-bot/pull/1). I will update it by adding:
 
-:point_right: I've updated [this pull request](https://github.com/all-contributors/all-contributors-bot/pull/1) with these changes! :tada:",
+- @jakebolam for review
+
+:tada: :tada: :tada:",
 }
 `;
 
@@ -896,9 +904,11 @@ exports[`issue_comment event > User has no name and blog > request body 5`] = `
 {
   "body": "@jakebolam 
 
-@jakebolam is already a contributor for code, infra, adding them for doc
+I've opened [a pull request](https://github.com/all-contributors/all-contributors-bot/pull/1347) to add:
 
-I've put up [a pull request](https://github.com/all-contributors/all-contributors-bot/pull/1347) for these changes! :tada:",
+- @jakebolam for doc. This user has already been added for code, infra.
+
+:tada: :tada: :tada:",
 }
 `;
 
@@ -1013,8 +1023,10 @@ exports[`issue_comment event > skipCi=false > request body 5`] = `
 {
   "body": "@jakebolam 
 
-@jakebolam is already a contributor for code, infra, adding them for doc
+I've opened [a pull request](https://github.com/all-contributors/all-contributors-bot/pull/1347) to add:
 
-I've put up [a pull request](https://github.com/all-contributors/all-contributors-bot/pull/1347) for these changes! :tada:",
+- @jakebolam for doc. This user has already been added for code, infra.
+
+:tada: :tada: :tada:",
 }
 `;

@@ -481,7 +481,10 @@ describe('issue_comment event', () => {
 
       .post('/repos/all-contributors/all-contributors-bot/issues/1/comments')
       .reply(200, async (request) => {
-        expect((await request.json()).body).toContain(openBotPullRequest.html_url);
+        const { body } = await request.json();
+        expect(body).toContain(
+          `I found an [existing all-contributors PR](${openBotPullRequest.html_url}). I will update it by adding:`,
+        );
       });
 
     await probot.receive({
@@ -1024,8 +1027,8 @@ describe('issue_comment event', () => {
       .reply(200, async (request) => {
         const body = (await request.json()).body;
         expect(body).toContain('@jakebolam already contributed before to code');
-        expect(body).toContain('Adding @gr2m for design');
-        expect(body).toContain('for these changes!');
+        expect(body).toContain('- @gr2m for design');
+        expect(body).toContain("I've opened [a pull request]");
       });
 
     await probot.receive({
