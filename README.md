@@ -121,6 +121,7 @@ Thanks goes to these wonderful people ([emoji key](https://github.com/all-contri
       <td align="center" valign="top" width="14.28%"><a href="https://www.ghuntley.com/"><img src="https://avatars.githubusercontent.com/u/127353?v=4&size=100" width="100px" height="100px" alt="Geoffrey Huntley"/><br /><sub><b>Geoffrey Huntley</b></sub></a><br /><a href="#ideas-ghuntley" title="Ideas, Planning, & Feedback">🤔</a></td>
       <td align="center" valign="top" width="14.28%"><a href="http://dramsch.net"><img src="https://avatars.githubusercontent.com/u/2620316?v=4&size=100" width="100px" height="100px" alt="Jesper Dramsch"/><br /><sub><b>Jesper Dramsch</b></sub></a><br /><a href="https://github.com/all-contributors/app/issues?q=author%3Ajesperdramsch" title="Bug reports">🐛</a></td>
       <td align="center" valign="top" width="14.28%"><a href="https://github.com/baimocn"><img src="https://avatars.githubusercontent.com/u/268815273?v=4&size=100" width="100px" height="100px" alt="baimo"/><br /><sub><b>baimo</b></sub></a><br /><a href="https://github.com/all-contributors/app/commits?author=baimocn" title="Code">💻</a></td>
+      <td align="center" valign="top" width="14.28%"><a href="https://lauta.blog"><img src="https://avatars.githubusercontent.com/u/8329443?v=4&size=100" width="100px" height="100px" alt="Lautaro Schiaffino"/><br /><sub><b>Lautaro Schiaffino</b></sub></a><br /><a href="https://github.com/all-contributors/app/commits?author=lschiaffino" title="Code">💻</a></td>
     </tr>
   </tbody>
   <tfoot>
