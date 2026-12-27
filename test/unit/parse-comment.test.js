@@ -256,6 +256,52 @@ describe('parseComment', () => {
     });
   });
 
+  test('Does not treat ordinary words before "for" as usernames in follow-up sentences', () => {
+    expect(
+      parseComment(
+        `@${testBotName} please add @lwasser for projectManagement, user testing, and docs\n\noops testing sorry for the noise`,
+      ),
+    ).toEqual({
+      action: 'add',
+      contributors: {
+        lwasser: ['projectManagement', 'userTesting', 'doc'],
+      },
+    });
+
+    expect(
+      parseComment(`@${testBotName} please add @lwasser for docs. Thanks for the review!`),
+    ).toEqual({
+      action: 'add',
+      contributors: {
+        lwasser: ['doc'],
+      },
+    });
+
+    expect(
+      parseComment(`@${testBotName} please add @lwasser for docs. Note: @alice pushed for code.`),
+    ).toEqual({
+      action: 'add',
+      contributors: {
+        lwasser: ['doc'],
+      },
+    });
+  });
+
+  test('Still supports @mention before "for" when follow-up sentence omits "add"', () => {
+    expect(
+      parseComment(
+        `@${testBotName} please add @lwasser for docs\n@alice-dev for code\n@bob.smith for review`,
+      ),
+    ).toEqual({
+      action: 'add',
+      contributors: {
+        lwasser: ['doc'],
+        'alice-dev': ['code'],
+        'bob.smith': ['review'],
+      },
+    });
+  });
+
   describe('contribution types', () => {
     // After "doc and" because compromise reads "for example" as the phrase, not the type
     test.each(Object.keys(contributionTypes))('Recognizes %s', (type) => {
