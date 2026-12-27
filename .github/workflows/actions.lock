@@ -3,6 +3,13 @@
 # Docs: https://gh.io/actions-lockfile
 version: 'v0.0.3'
 workflows:
+    '.github/workflows/agentscan.yml':
+        - 'actions/cache@v6.1.0'
+        - 'joshuakgoldberg/slop-issue-unlink-action@v0.3.0'
+        - 'matteogabriele/agentscan-action@v2.8.1'
+    '.github/workflows/anti-slop.yml':
+        - 'joshuakgoldberg/slop-issue-unlink-action@v0.3.0'
+        - 'peakoss/anti-slop@v0.4.0'
     '.github/workflows/ci.yml':
         - 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1'
         - 'actions/checkout@v7.0.1'
@@ -17,6 +24,11 @@ workflows:
         - 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1'
         - 'pnpm/setup@731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1'
 dependencies:
+    'actions/cache@v6.1.0':
+        ref: 'v6.1.0'
+        commit: 'sha1-55cc8345863c7cc4c66a329aec7e433d2d1c52a9'
+        owner_id: 44036562
+        repo_id: 215566462
     'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1':
         ref: 'v7.0.1'
         commit: 'sha1-3d3c42e5aac5ba805825da76410c181273ba90b1'
@@ -49,6 +61,21 @@ dependencies:
         commit: 'sha1-c578423db9b2c14d3cee9c72f6c2aed31c128030'
         owner_id: 3335181
         repo_id: 634940144
+    'joshuakgoldberg/slop-issue-unlink-action@v0.3.0':
+        ref: 'v0.3.0'
+        commit: 'sha1-346a2ebcee0728154050e233fd908ea2550bb93c'
+        owner_id: 3335181
+        repo_id: 1463625964
+    'matteogabriele/agentscan-action@v2.8.1':
+        ref: 'v2.8.1'
+        commit: 'sha1-cf04c35d68aaf0f556a82d91f02d455a6e6d8823'
+        owner_id: 5337152
+        repo_id: 1183120486
+    'peakoss/anti-slop@v0.4.0':
+        ref: 'v0.4.0'
+        commit: 'sha1-5de8894f2b5a196bd261fd7a4cdd275218c0284e'
+        owner_id: 227272980
+        repo_id: 1153153658
     'pnpm/setup@731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1':
         ref: 'v3.2.0'
         commit: 'sha1-731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1'
