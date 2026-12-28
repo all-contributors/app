@@ -1,0 +1,45 @@
+name: AgentScan
+
+on:
+  issues:
+    types:
+      - opened
+  pull_request_target: # zizmor: ignore[dangerous-triggers]
+    types:
+      - opened
+      - reopened
+
+permissions: {}
+
+jobs:
+  agentscan:
+    name: AgentScan
+    if: ${{ !endsWith(github.actor, '[bot]') }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write
+      pull-requests: write
+    steps:
+      - name: Cache AgentScan analysis
+        uses: actions/cache@v6.1.0
+        with:
+          path: .agentscan-cache
+          key: agentscan-cache-${{ github.actor }}
+          restore-keys: agentscan-cache-
+      - uses: MatteoGabriele/agentscan-action@v2.8.1
+        with:
+          auto-close: true
+          cache-path: .agentscan-cache
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          message-automation: This account's recent GitHub activity looks automated, so this has been closed automatically. If that's a mistake, please comment with more context and a maintainer will take a look. You can find out more in our [AI Contribution Policy](https://allcontributors.org/en/project/contributing/guidelines/#ai-contribution-policy).
+          message-community-flagged: This account has been flagged by the community as likely automated. If that's a mistake, please comment with more context and a maintainer will take a look. You can find out more in our [AI Contribution Policy](https://allcontributors.org/en/project/contributing/guidelines/#ai-contribution-policy).
+          message-mixed: This account's recent GitHub activity shows some signs of automation. A maintainer will take a look. You can find out more in our [AI Contribution Policy](https://allcontributors.org/en/project/contributing/guidelines/#ai-contribution-policy).
+          scan-issues: true
+          trusted-author-associations: collaborator,member,owner
+      - uses: JoshuaKGoldberg/slop-issue-unlink-action@v0.3.0
+        with:
+          labels: |-
+            agentscan:automated-account
+            agentscan:community-flagged
+            agentscan:mixed-signals

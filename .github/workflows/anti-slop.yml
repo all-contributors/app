@@ -1,0 +1,39 @@
+name: Anti-Slop
+
+on:
+  pull_request_target: # zizmor: ignore[dangerous-triggers]
+    types:
+      - opened
+      - ready_for_review
+      - reopened
+
+permissions: {}
+
+jobs:
+  anti-slop:
+    name: Anti-Slop
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write
+      pull-requests: write
+    steps:
+      - uses: peakoss/anti-slop@v0.4.0
+        with:
+          blocked-paths: ''
+          blocked-terms: SASSAFRAS
+          exempt-bots: |
+            a-c-slater[bot]
+            allcontributors[bot]
+            github-actions[bot]
+            renovate[bot]
+          exempt-draft-prs: true
+          failure-add-pr-labels: suspected ai slop
+          failure-pr-message: Thanks for the PR! This repository's automated PR quality checks flagged it as likely low-quality or AI-generated, so it's been closed. If you believe that's a mistake, please comment with more context and a maintainer will take a look. You can find out more in our [AI Contribution Policy](https://allcontributors.org/en/project/contributing/guidelines/#ai-contribution-policy).
+          max-added-comments: 0
+          max-emoji-count: 0
+          require-final-newline: false
+          require-pr-template: true
+      - uses: JoshuaKGoldberg/slop-issue-unlink-action@v0.3.0
+        with:
+          labels: suspected ai slop
