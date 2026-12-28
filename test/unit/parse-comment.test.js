@@ -250,6 +250,21 @@ describe('parseComment', () => {
     });
   });
 
+  test('Ignore trailing sentences that do not ask to add anyone', () => {
+    expect(
+      parseComment(
+        `@${testBotName} please add @lwasser for projectManagement, user testing, and docs
+
+oops testing sorry for the noise`,
+      ),
+    ).toEqual({
+      action: 'add',
+      contributors: {
+        lwasser: ['projectManagement', 'userTesting', 'doc'],
+      },
+    });
+  });
+
   test('Intent unknown', () => {
     expect(parseComment(`@${testBotName} please lollmate for tool`)).toEqual({
       action: false,
