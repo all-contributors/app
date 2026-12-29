@@ -132,6 +132,18 @@ We need to be able to test things out in a real GH app, before we switch users w
 So, let's set up a new test GH App in the organization to test with.
 We'll keep this app after the migration, for testing what's in `main` before a release.
 
+#### Audit Existing Apps and Repos
+
+Previous maintainers may have already set up some of this, so let's check what's there before creating anything new.
+
+1. List the GitHub Apps owned by the organization, and any repos that were used for testing.
+2. For each one, decide whether to reuse it, keep it, or remove it. Confirm that nothing still uses it before removing it.
+3. Document what we keep, and what it's for.
+
+#### Set Up the Test App
+
+If the audit turns up an app or repo that we can reuse, use that instead of creating a new one.
+
 1. Create a new repo to test with (just a README.md is fine)
 1. Create the new app
 1. Set the appropriate permissions and event subscription
@@ -223,9 +235,13 @@ And since A.C. Slater is on the bypass list, it'll be able to perform the promot
 This job should also be gated by the Production Release environment we created earlier.
 That way, the promotion will always require a Maintainer's approval.
 
-#### Update A.C. Slater's Permissions
+#### Update A.C. Slater's Permissions (Only if Needed)
 
-Releases can include commits that change files in `.github/workflows`, and GitHub can reject those pushes from an app without the `workflows` permission.
+A.C. Slater already has `contents: write`, which may be all that the promotion needs.
+Releases can include commits that change files in `.github/workflows`, though, and GitHub can reject those pushes from an app without the `workflows` permission.
+
+Try promoting a release that includes a workflow change first.
+Only if GitHub rejects the push because of the missing permission:
 
 1. Add `workflows: write` to the A.C. Slater app's repository permissions.
 2. Have an org owner approve the updated permissions on the installation.
@@ -255,7 +271,8 @@ In the site's **Branches and deploy contexts** settings:
 2. Change the test app's webhook URL to `https://main--<site>.netlify.app/api/github/webhooks`.
 
 The production context won't have any credentials until the switchover.
-That's fine, since nothing sends traffic to it yet.
+Until then, the production function fails on startup with `appId option is required`, so its endpoint returns errors.
+That's expected, and doesn't mean the deployment is broken. Nothing sends traffic to it yet.
 
 #### Verify
 
@@ -315,6 +332,10 @@ Saving is what effectively cuts over to the new environment.
 > This is also the point of no return.
 > Since we don't have access to the Vercel deployment or the value that's currently set as the webhook secret, once we replace it, we can't make it back to the original Vercel deploy.
 > If something goes wrong after this, we fix it on Netlify, either with a new release or by re-publishing an earlier deploy that has the prod credentials.
+>
+> Don't re-publish anything older than the production deploy we made in this step.
+> Older deploys have either no credentials or the test app's, so they can't handle the prod app's webhooks.
+> That means there's no earlier version to go back to until we've shipped another release, so before then, the fix is a new release.
 
 #### Verify After Switching
 
