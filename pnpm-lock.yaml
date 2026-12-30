@@ -229,8 +229,8 @@ importers:
         specifier: 3.4.2
         version: 3.4.2(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))
       eslint-plugin-package-json:
-        specifier: 1.15.2
-        version: 1.15.2(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))
+        specifier: 1.15.3
+        version: 1.15.3(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))
       eslint-plugin-perfectionist:
         specifier: 5.14.0
         version: 5.14.0(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(typescript@6.0.3)
@@ -275,9 +275,6 @@ packages:
   '@all-contributors/contribution-types@0.2.1':
     resolution: {integrity: sha512-aSUAnGOMSBeTtKLVb25yfNfnra6cImI9i2CIOUBGl+U5O8c26eRElBP1dJ3KHpmEc0VK9/CdsDCPZ6lrMV9L7Q==}
     engines: {node: '>=22.22.0'}
-
-  '@altano/repository-tools@2.1.3':
-    resolution: {integrity: sha512-XziG37d1GILC6KDfGyormXDGXra8yGhJ5ux/QqhQZ0HtDrJ6pzxjVeZDtI1ikfnOMrPju5WkmnmRL4OujOVPLA==}
 
   '@babel/helper-string-parser@7.29.20':
     resolution: {integrity: sha512-sPRQqeKNPZPktD7DhGmytVyH0Ay2SSAMww5db18ElaHSYjeQAJU6sDteBQSNRK9lJyOMPReVD5AzsFDAE2vhew==}
@@ -1497,8 +1494,8 @@ packages:
     peerDependencies:
       eslint: '>=9.38.0'
 
-  eslint-plugin-package-json@1.15.2:
-    resolution: {integrity: sha512-5B+ijxhFw4ojtKZwalRfSMjPygyEQbUfi/nvNuNKG7VD8eDgU8e0jlwMrCBx1+CAxzHT+erJdEmgTXEDJAFYag==}
+  eslint-plugin-package-json@1.15.3:
+    resolution: {integrity: sha512-37UjGQj00mbmTqxKtufEt3tu0/H7WmqBGLNxgsB6X6e8Ncq6urAiRJFMBDP5It32x/SlJ3E2NaGXe/i1q3UcNQ==}
     engines: {node: ^22.22.2 || >=24.15.0}
     peerDependencies:
       '@eslint/json': '>=1.0.0'
@@ -2572,8 +2569,6 @@ snapshots:
 
   '@all-contributors/contribution-types@0.2.1': {}
 
-  '@altano/repository-tools@2.1.3': {}
-
   '@babel/helper-string-parser@7.29.20': {}
 
   '@babel/helper-validator-identifier@7.29.20': {}
@@ -3518,9 +3513,8 @@ snapshots:
     transitivePeerDependencies:
       - '@eslint/json'
 
-  eslint-plugin-package-json@1.15.2(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0)):
+  eslint-plugin-package-json@1.15.3(eslint@10.17.0(jiti@2.7.0)(supports-color@7.2.0)):
     dependencies:
-      '@altano/repository-tools': 2.1.3
       '@types/estree': 1.0.11
       change-case: 5.4.4
       detect-indent: 8.0.0
