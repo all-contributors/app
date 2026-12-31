@@ -140,6 +140,19 @@ describe('parseComment', () => {
     });
   });
 
+  test('Ignore sentences that do not add a contributor', () => {
+    expect(
+      parseComment(
+        `@${testBotName} please add @lwasser for projectManagement, user testing, and docs\n\noops testing sorry for the noise`,
+      ),
+    ).toEqual({
+      action: 'add',
+      contributors: {
+        lwasser: ['projectManagement', 'userTesting', 'doc'],
+      },
+    });
+  });
+
   test('Support split words (like user testing)', () => {
     expect(
       parseComment(`@${testBotName} please add jakebolam for infrastructure, fund finding`),
