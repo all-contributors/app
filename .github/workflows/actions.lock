@@ -18,7 +18,7 @@ workflows:
         - 'zizmorcore/zizmor-action@v0.9.2'
     '.github/workflows/contributors.yml':
         - 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1'
-        - 'joshuakgoldberg/all-contributors-auto-action@v0.7.0'
+        - 'joshuakgoldberg/all-contributors-auto-action@v0.9.0'
         - 'pnpm/setup@731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1'
     '.github/workflows/release.yml':
         - 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1'
@@ -56,9 +56,9 @@ dependencies:
         commit: 'sha1-33d7b85da1a04171e211befe2c739303b9a4c066'
         owner_id: 9919
         repo_id: 259445878
-    'joshuakgoldberg/all-contributors-auto-action@v0.7.0':
-        ref: 'v0.7.0'
-        commit: 'sha1-c578423db9b2c14d3cee9c72f6c2aed31c128030'
+    'joshuakgoldberg/all-contributors-auto-action@v0.9.0':
+        ref: 'v0.9.0'
+        commit: 'sha1-7dabd11ee280eb99d9f5b5488cbff3e0f4370ec3'
         owner_id: 3335181
         repo_id: 634940144
     'joshuakgoldberg/slop-issue-unlink-action@v0.3.0':
