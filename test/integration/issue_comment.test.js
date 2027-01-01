@@ -726,6 +726,34 @@ describe('issue_comment event', () => {
     expect(output).toMatchSnapshot('logs');
   });
 
+  test('invalid commitType in .all-contributorsrc', async () => {
+    const mock = nock('https://api.github.com')
+      .get(
+        `/repos/all-contributors/all-contributors-bot/git/ref/heads%2Fall-contributors%2Fadd-jakebolam`,
+      )
+      .reply(404)
+
+      .get('/repos/all-contributors/all-contributors-bot/contents/.all-contributorsrc?ref=main')
+      .reply(200, {
+        ...reposGetContentsAllContributorsRCdata,
+        content: Buffer.from('{ "commitType": "chore(someScope)" }').toString('base64'),
+      })
+
+      .post('/repos/all-contributors/all-contributors-bot/issues/1/comments')
+      .reply(200, async (request) => {
+        expect(await request.json()).toMatchSnapshot('request body');
+      });
+
+    await probot.receive({
+      name: 'issue_comment',
+      id: '1',
+      payload: issueCommentCreatedPayload,
+    });
+
+    expect(mock.activeMocks()).toStrictEqual([]);
+    expect(output).toMatchSnapshot('logs');
+  });
+
   test('User has no name and blog', async () => {
     const mock = nock('https://api.github.com')
       .get('/repos/all-contributors/all-contributors-bot/pulls')
